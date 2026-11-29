@@ -65,6 +65,14 @@ const Header = () => {
           >
             Categories
           </NavLink>
+          <NavLink
+            to="/add-product"
+            className={({ isActive }) =>
+              isActive ? "text-green-500" : "text-black"
+            }
+          >
+            Add Product
+          </NavLink>
         </div>
 
         {/* Right Side */}
@@ -153,11 +161,11 @@ const Header = () => {
 
             {/* Sidebar Links */}
             <div className="flex flex-col px-5 py-6 gap-6 text-sm font-medium text-gray-700">
-              <NavLink st="/" onClick={() => setMenuOpen(false)}>
+              <NavLink to="/" onClick={() => setMenuOpen(false)}>
                 Home
               </NavLink>
 
-              <NavLink t0="/products" onClick={() => setMenuOpen(false)}>
+              <NavLink to="/shop" onClick={() => setMenuOpen(false)}>
                 Shop
               </NavLink>
 
@@ -167,6 +175,9 @@ const Header = () => {
 
               <NavLink to="/categories" onClick={() => setMenuOpen(false)}>
                 Categories
+              </NavLink>
+              <NavLink to="/add-product" onClick={() => setMenuOpen(false)}>
+                Add Product
               </NavLink>
 
               <hr />
@@ -186,7 +197,7 @@ const Header = () => {
                 className="flex items-center gap-3"
               >
                 <ShoppingBag size={18} />
-                My Cart
+                Add To Card
               </NavLink>
 
               <NavLink

@@ -11,56 +11,60 @@ const genarateSKU = async (category) => {
 
 // Create Product
 const createProduct = asyncHandler(async (req, res) => {
-  const { title, description, price, category, stock } = req.body;
+  try {
+    const { title, description, price, category, stock } = req.body;
 
-  // Check required fields
-  if (
-    !title ||
-    !description ||
-    price === undefined ||
-    !category ||
-    stock === undefined
-  ) {
-    throw new Error("All fields are required to proceed");
+    // Check required fields
+    if (
+      !title ||
+      !description ||
+      price === undefined ||
+      !category ||
+      stock === undefined
+    ) {
+      throw new Error("All fields are required to proceed");
+    }
+
+    // Check existing product
+    const isProductAlreadyExists = await Product.findOne({
+      title,
+      description,
+    });
+
+    if (isProductAlreadyExists) {
+      throw new Error("This product already exists");
+    }
+
+    // Image URL Create
+    const imageURL = await uploadOnCloudinary(req.file.path);
+
+    if (!imageURL) {
+      throw new Error("Image upload failed");
+    }
+
+    // Generate SKU
+    const sku = await genarateSKU(category);
+
+    // Create product
+    const newProduct = await Product.create({
+      title,
+      description,
+      price,
+      category,
+      stock,
+      sku,
+      image: imageURL.secure_url,
+    });
+
+    // Send response
+    return res.status(201).json({
+      success: true,
+      message: "Product created successfully",
+      newProduct,
+    });
+  } catch (error) {
+    throw new Error("Internal Server Error", error);
   }
-
-  // Check existing product
-  const isProductAlreadyExists = await Product.findOne({
-    title,
-    description,
-  });
-
-  if (isProductAlreadyExists) {
-    throw new Error("This product already exists");
-  }
-
-  // Image URL Create
-  const imageURL = await uploadOnCloudinary(req.file.path);
-
-  if (!imageURL) {
-    throw new Error("Image upload failed");
-  }
-
-  // Generate SKU
-  const sku = await genarateSKU(category);
-
-  // Create product
-  const newProduct = await Product.create({
-    title,
-    description,
-    price,
-    category,
-    stock,
-    sku,
-    image: imageURL.secure_url,
-  });
-
-  // Send response
-  return res.status(201).json({
-    success: true,
-    message: "Product created successfully",
-    newProduct,
-  });
 });
 
 // All Products

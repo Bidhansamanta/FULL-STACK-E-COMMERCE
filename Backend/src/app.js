@@ -1,8 +1,9 @@
 import express from "express";
 import dotenv from "dotenv";
+import cors from "cors";
 import cookieParser from "cookie-parser";
 
-// Data Base Connect 
+// Data Base Connect
 import connectDB from "./config/connectDB.js";
 
 // Auth User Router
@@ -26,9 +27,13 @@ app.use(
     extended: true,
   }),
 );
-
 app.use(cookieParser());
-
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "UPDATE", "DELETE"],
+  }),
+);
 
 // Data Base Call
 connectDB();
@@ -38,8 +43,6 @@ app.use("/api/v1/user", userRouter);
 
 // Product Route
 app.use("/api/v1/product", productRouter);
-
-
 
 app.listen(PORT, () => {
   console.log(`Server running PORT Number is ${PORT}`);
