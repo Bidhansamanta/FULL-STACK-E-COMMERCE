@@ -18,9 +18,9 @@ const createProduct = asyncHandler(async (req, res) => {
     if (
       !title ||
       !description ||
-      price === undefined ||
+      typeof price !== Number ||
       !category ||
-      stock === undefined
+      typeof stock !== Number
     ) {
       throw new Error("All fields are required to proceed");
     }
