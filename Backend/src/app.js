@@ -30,7 +30,8 @@ app.use(
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.FORNTEND_URL,
+    credentials: true,
     methods: ["GET", "POST", "PUT", "UPDATE", "DELETE"],
   }),
 );

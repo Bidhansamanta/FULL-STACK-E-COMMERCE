@@ -1,45 +1,79 @@
 import jwt from "jsonwebtoken";
 import { User } from "../models/user.model.js";
 
-// Verify JSON WEB TOKEN
+// Verify JWT
 const verifyJWT = async (req, res, next) => {
   try {
-    const token =
-      req.cookies.refreshToken ||
-      req.header("Authorization").replace("Bearer ", "");
+    // Get token from cookies
+    const cookieToken = req.cookies?.refreshToken;
 
+    // Get token from Authorization header
+    const authHeader = req.headers.authorization;
+
+    // Extract token
+    const token =
+      cookieToken ||
+      (authHeader?.startsWith("Bearer ")
+        ? authHeader.split(" ")[1]
+        : null);
+
+    // Check token
     if (!token) {
-      throw new Error("UnAuthorized User Please Login First");
+      return res.status(401).json({
+        success: false,
+        message: "Please login first",
+      });
     }
 
+    // Verify token
     const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
 
-    const newUser = await User.findById(decodedToken?.id);
+    // Find user
+    const user = await User.findById(decodedToken.id);
 
-    if (!newUser) {
-      throw new Error("User Not Found");
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: "User not found",
+      });
     }
 
-    req.user = newUser;
+    // Store user in request
+    req.user = user;
+
     next();
   } catch (error) {
-    throw new Error("Inter Server Error", error);
+    console.log("JWT Error:", error.message);
+
+    return res.status(401).json({
+      success: false,
+      message: "Invalid or expired token",
+    });
   }
 };
 
-
 // Check Role
-const checkRole = async (req, res, next) => {
+const checkRole = (req, res, next) => {
   try {
-    const { user } = req;
-
-    if (user.role === "superAdmin") {
-      next();
-    } else {
-      return res.status(400).json({ message: "UnAuthorized User" });
+    if (!req.user) {
+      return res.status(401).json({
+        message: "User not authenticated",
+      });
     }
+
+    if (req.user.role === "superAdmin") {
+      return next();
+    }
+
+    return res.status(403).json({
+      message: "Unauthorized User",
+    });
   } catch (error) {
-    throw new Error("Internal Server Error", error);
+    console.log("Role Error:", error.message);
+
+    return res.status(500).json({
+      message: "Internal Server Error",
+    });
   }
 };
 

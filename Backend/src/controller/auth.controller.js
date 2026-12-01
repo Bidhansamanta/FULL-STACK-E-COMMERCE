@@ -66,7 +66,6 @@ const loginUser = asyncHandler(async (req, res) => {
     }
 
     const isPasswordCorrect = await bcrypt.compare(password, userInfo.password);
-    console.log(isPasswordCorrect);
 
     if (!isPasswordCorrect) {
       throw new Error("Password is InCorrect");

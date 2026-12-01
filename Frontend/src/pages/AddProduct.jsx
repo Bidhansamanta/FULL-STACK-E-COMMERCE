@@ -16,8 +16,9 @@ const AddProduct = () => {
   const [preview, setPreview] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
 
-  // Input change handler
+  // Handle text inputs
   const onChangeHandler = (e) => {
     const { name, value } = e.target;
 
@@ -27,11 +28,25 @@ const AddProduct = () => {
     }));
   };
 
-  // Image change handler
+  // Handle image upload
   const onImageChange = (e) => {
     const file = e.target.files?.[0];
 
     if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage("Image size must be less than 5MB.");
+      setMessageType("error");
+      e.target.value = "";
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      setMessage("Please select a valid image.");
+      setMessageType("error");
+      e.target.value = "";
+      return;
+    }
 
     setProductInfo((prev) => ({
       ...prev,
@@ -39,9 +54,10 @@ const AddProduct = () => {
     }));
 
     setPreview(URL.createObjectURL(file));
+    setMessage("");
   };
 
-  // Clean up image preview URL
+  // Cleanup image preview
   useEffect(() => {
     return () => {
       if (preview) {
@@ -50,13 +66,14 @@ const AddProduct = () => {
     };
   }, [preview]);
 
-  // Submit handler
+  // Submit product
   const onSubmitHandler = async (e) => {
     e.preventDefault();
     setMessage("");
 
     if (!productInfo.image) {
       setMessage("Please select a product image.");
+      setMessageType("error");
       return;
     }
 
@@ -65,7 +82,7 @@ const AddProduct = () => {
 
       const formData = new FormData();
 
-      formData.append("title", productInfo.title);
+      formData.append("title", productInfo.title.trim());
       formData.append("description", productInfo.description);
       formData.append("price", productInfo.price);
       formData.append("category", productInfo.category);
@@ -74,18 +91,19 @@ const AddProduct = () => {
 
       const res = await fetch(URL, {
         method: "POST",
+        credentials: "include",
         body: formData,
       });
 
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || "Failed to create product");
+        throw new Error(data.message || "Product creation failed");
       }
 
       setMessage(data.message || "Product created successfully!");
+      setMessageType("success");
 
-      // Reset form after success
       setProductInfo({
         title: "",
         description: "",
@@ -96,47 +114,42 @@ const AddProduct = () => {
       });
 
       setPreview(null);
-
-      // Reset file input
       e.target.reset();
+
     } catch (error) {
       console.error("Add Product Error:", error);
       setMessage(error.message || "Something went wrong!");
+      setMessageType("error");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
-      <div className="mx-auto max-w-3xl rounded-2xl bg-white p-5 shadow-sm sm:p-8">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-8">
+      <div className="mx-auto max-w-3xl rounded-2xl bg-white p-5 shadow-md sm:p-8">
 
         {/* Header */}
-        <div className="mb-7">
+        <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-800">
             Add New Product
           </h1>
-
-          <p className="mt-1 text-sm text-gray-500">
-            Fill in the product information below.
+          <p className="mt-2 text-sm text-gray-500">
+            Add your product details to the store.
           </p>
         </div>
 
-        <form onSubmit={onSubmitHandler} className="space-y-5">
+        <form onSubmit={onSubmitHandler} className="space-y-6">
 
-          {/* Product Title */}
+          {/* Title */}
           <div>
-            <label
-              htmlFor="title"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
+            <label className="mb-2 block text-sm font-medium text-gray-700">
               Product Title
             </label>
 
             <input
-              id="title"
-              name="title"
               type="text"
+              name="title"
               value={productInfo.title}
               onChange={onChangeHandler}
               placeholder="Enter product title"
@@ -147,15 +160,11 @@ const AddProduct = () => {
 
           {/* Description */}
           <div>
-            <label
-              htmlFor="description"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
+            <label className="mb-2 block text-sm font-medium text-gray-700">
               Description
             </label>
 
             <textarea
-              id="description"
               name="description"
               rows={4}
               value={productInfo.description}
@@ -170,17 +179,13 @@ const AddProduct = () => {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
             <div>
-              <label
-                htmlFor="price"
-                className="mb-2 block text-sm font-medium text-gray-700"
-              >
+              <label className="mb-2 block text-sm font-medium text-gray-700">
                 Price (₹)
               </label>
 
               <input
-                id="price"
-                name="price"
                 type="number"
+                name="price"
                 min="0"
                 value={productInfo.price}
                 onChange={onChangeHandler}
@@ -191,17 +196,13 @@ const AddProduct = () => {
             </div>
 
             <div>
-              <label
-                htmlFor="stock"
-                className="mb-2 block text-sm font-medium text-gray-700"
-              >
+              <label className="mb-2 block text-sm font-medium text-gray-700">
                 Stock
               </label>
 
               <input
-                id="stock"
-                name="stock"
                 type="number"
+                name="stock"
                 min="0"
                 value={productInfo.stock}
                 onChange={onChangeHandler}
@@ -214,46 +215,42 @@ const AddProduct = () => {
 
           {/* Category */}
           <div>
-            <label
-              htmlFor="category"
-              className="mb-2 block text-sm font-medium text-gray-700"
-            >
+            <label className="mb-2 block text-sm font-medium text-gray-700">
               Category
             </label>
 
             <input
-              id="category"
-              name="category"
               type="text"
+              name="category"
               value={productInfo.category}
               onChange={onChangeHandler}
-              placeholder="e.g. Laptops, Fashion, Electronics"
+              placeholder="e.g. Electronics, Fashion, Laptops"
               required
               className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </div>
 
-          {/* Product Image */}
+          {/* Image Upload */}
           <div>
             <label className="mb-2 block text-sm font-medium text-gray-700">
               Product Image
             </label>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 px-5 py-8 transition hover:border-indigo-500 hover:bg-indigo-50">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-gray-300 p-6 transition hover:border-indigo-500 hover:bg-indigo-50">
 
               {preview ? (
                 <img
                   src={preview}
-                  alt="Product Preview"
+                  alt="Product preview"
                   className="mb-4 h-48 w-full rounded-lg object-contain"
                 />
               ) : (
-                <ImageIcon size={40} className="mb-3 text-gray-400" />
+                <ImageIcon className="mb-3 text-gray-400" size={40} />
               )}
 
-              <div className="flex items-center gap-2 text-sm font-medium text-indigo-600">
+              <div className="flex items-center gap-2 font-medium text-indigo-600">
                 <Upload size={18} />
-                {preview ? "Change Image" : "Choose Product Image"}
+                {preview ? "Change Image" : "Upload Product Image"}
               </div>
 
               <p className="mt-2 text-xs text-gray-400">
@@ -263,16 +260,15 @@ const AddProduct = () => {
               <input
                 type="file"
                 name="image"
-                accept="image/png, image/jpeg, image/webp"
+                accept="image/*"
                 onChange={onImageChange}
-                required={!productInfo.image}
                 className="hidden"
               />
             </label>
 
             {productInfo.image && (
               <p className="mt-2 text-sm text-green-600">
-                Selected: {productInfo.image.name}
+                ✓ {productInfo.image.name}
               </p>
             )}
           </div>
@@ -280,8 +276,8 @@ const AddProduct = () => {
           {/* Message */}
           {message && (
             <div
-              className={`rounded-xl p-3 text-sm ${
-                message.toLowerCase().includes("success")
+              className={`rounded-xl p-4 text-sm ${
+                messageType === "success"
                   ? "bg-green-50 text-green-700"
                   : "bg-red-50 text-red-700"
               }`}
@@ -290,7 +286,7 @@ const AddProduct = () => {
             </div>
           )}
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
             type="submit"
             disabled={loading}

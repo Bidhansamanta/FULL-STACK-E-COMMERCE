@@ -5,6 +5,9 @@ import NewArivals from "./pages/NewArivals";
 import Categories from "./pages/Categories";
 import Layout from "./components/Layout";
 import AddProduct from "./pages/AddProduct";
+import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
+import ForgotPassword from "./pages/ForgotPassword";
 
 const App = () => {
   return (
@@ -16,6 +19,9 @@ const App = () => {
           <Route path="/new-arrivals" element={<NewArivals />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/add-product" element={<AddProduct />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
         </Route>
       </Routes>
     </>

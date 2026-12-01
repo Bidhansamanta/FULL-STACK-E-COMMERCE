@@ -18,11 +18,30 @@ const createProduct = asyncHandler(async (req, res) => {
     if (
       !title ||
       !description ||
-      typeof price !== Number ||
+      price === undefined ||
       !category ||
-      typeof stock !== Number
+      stock === undefined
     ) {
       throw new Error("All fields are required to proceed");
+    }
+
+    // Convert price and stock to Number
+    const productPrice = Number(price);
+    const productStock = Number(stock);
+
+    // Validate price and stock
+    if (
+      !Number.isFinite(productPrice) ||
+      !Number.isInteger(productStock) ||
+      productPrice < 0 ||
+      productStock < 0
+    ) {
+      throw new Error("Invalid price or stock");
+    }
+
+    // Check image
+    if (!req.file) {
+      throw new Error("Product image is required");
     }
 
     // Check existing product
@@ -35,10 +54,10 @@ const createProduct = asyncHandler(async (req, res) => {
       throw new Error("This product already exists");
     }
 
-    // Image URL Create
+    // Image Upload to Cloudinary
     const imageURL = await uploadOnCloudinary(req.file.path);
 
-    if (!imageURL) {
+    if (!imageURL || !imageURL.secure_url) {
       throw new Error("Image upload failed");
     }
 
@@ -49,21 +68,23 @@ const createProduct = asyncHandler(async (req, res) => {
     const newProduct = await Product.create({
       title,
       description,
-      price,
+      price: productPrice,
       category,
-      stock,
+      stock: productStock,
       sku,
       image: imageURL.secure_url,
     });
 
-    // Send response
+    // Send Response
     return res.status(201).json({
       success: true,
       message: "Product created successfully",
       newProduct,
     });
+
   } catch (error) {
-    throw new Error("Internal Server Error", error);
+    console.error("Create Product Error:", error);
+    throw error;
   }
 });
 
