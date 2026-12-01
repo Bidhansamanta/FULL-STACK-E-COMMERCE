@@ -6,14 +6,18 @@ import {
   getProductById,
   updateProduct,
 } from "../controller/product.controller.js";
-import { checkRole, verifyJWT } from "../middleware/verifyJWT.js";
+import {
+  adminCheckRole,
+  checkRole,
+  verifyJWT,
+} from "../middleware/verifyJWT.js";
 import { upload } from "../middleware/multer.middleware.js";
 
 const router = Router();
 
 router
   .route("/create-product")
-  .post(verifyJWT, checkRole, upload.single("image"), createProduct);
+  .post(verifyJWT, adminCheckRole, upload.single("image"), createProduct);
 router.route("/all-products").get(getAllProducts);
 router.route("/all-products/:productId").get(getProductById);
 router
