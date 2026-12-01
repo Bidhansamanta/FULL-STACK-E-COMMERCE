@@ -177,6 +177,10 @@ const Header = () => {
                 Add Product
               </NavLink>
 
+              <NavLink to="/contact" onClick={() => setMenuOpen(false)}>
+                Contact Us
+              </NavLink>
+
               <hr />
 
               <NavLink

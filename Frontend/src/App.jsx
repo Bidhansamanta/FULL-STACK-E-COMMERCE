@@ -8,6 +8,7 @@ import AddProduct from "./pages/AddProduct";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import ForgotPassword from "./pages/ForgotPassword";
+import Contact from "./pages/Contact";
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="/contact" element={<Contact />} />
         </Route>
       </Routes>
     </>

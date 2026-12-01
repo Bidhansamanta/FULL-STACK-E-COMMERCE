@@ -1,25 +1,13 @@
-
 import { useState } from "react";
-import { Mail, ArrowLeft, ArrowRight, ShoppingBag, CheckCircle } from "lucide-react";
+import { Mail, ArrowLeft, ArrowRight, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ForgotPassword = () => {
-  const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!email) return;
-
-    // UI only - connect your backend forgot password API here
-    setSubmitted(true);
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-6xl bg-white rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
-
         {/* LEFT SECTION */}
         <div className="hidden lg:flex relative min-h-[600px] overflow-hidden">
           <img
@@ -30,17 +18,7 @@ const ForgotPassword = () => {
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
-          <div className="relative z-10 flex flex-col justify-between p-10 xl:p-14 text-white w-full">
-
-            {/* Logo */}
-            <Link to="/" className="flex items-center gap-2">
-              <ShoppingBag size={27} />
-
-              <h1 className="text-2xl font-extrabold tracking-wide">
-                SHOP<span className="text-green-400">ORA</span>
-              </h1>
-            </Link>
-
+          <div className="relative z-10 flex flex-col justify-center items-center text-center p-10 xl:p-14 text-white w-full">
             {/* Content */}
             <div>
               <span className="inline-block px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-sm mb-5">
@@ -52,7 +30,7 @@ const ForgotPassword = () => {
                 <br />
                 Your choice.
                 <br />
-                <span className="text-green-400">Your SHOPORA.</span>
+                <span>Your SHOP<span className="text-green-600">ORA</span></span>
               </h2>
 
               <p className="text-gray-200 max-w-md leading-7">
@@ -66,30 +44,21 @@ const ForgotPassword = () => {
         {/* RIGHT SECTION */}
         <div className="flex items-center justify-center p-6 sm:p-10 lg:p-12">
           <div className="w-full max-w-md">
-
-            {/* Mobile Logo */}
-            <Link
-              to="/"
-              className="lg:hidden flex items-center justify-center gap-2 mb-8"
-            >
-              <ShoppingBag className="text-green-600" size={26} />
-
-              <h1 className="text-2xl font-extrabold">
-                SHOP<span className="text-green-600">ORA</span>
-              </h1>
-            </Link>
-
             {!submitted ? (
               <>
                 {/* Heading */}
                 <div className="mb-8">
-                  <div className="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-5">
-                    <Mail className="text-green-600" size={25} />
-                  </div>
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center shrink-0">
+                      <Mail className="text-green-600" size={25} />
+                    </div>
 
-                  <p className="text-green-600 font-semibold text-sm mb-2">
-                    PASSWORD RECOVERY
-                  </p>
+                    <div>
+                      <span className="text-green-600 font-semibold text-sm tracking-widest">
+                        PASSWORD RECOVERY
+                      </span>
+                    </div>
+                  </div>
 
                   <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
                     Forgot password?
@@ -102,8 +71,7 @@ const ForgotPassword = () => {
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="space-y-5">
-
+                <form className="space-y-5">
                   {/* Email */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -118,8 +86,6 @@ const ForgotPassword = () => {
 
                       <input
                         type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="Enter your registered email"
                         required
                         className="w-full h-12 pl-11 pr-4 border border-gray-200 rounded-xl outline-none transition focus:border-green-500 focus:ring-2 focus:ring-green-100"
@@ -149,7 +115,6 @@ const ForgotPassword = () => {
             ) : (
               /* Success State */
               <div className="text-center">
-
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
                   <CheckCircle className="text-green-600" size={32} />
                 </div>
