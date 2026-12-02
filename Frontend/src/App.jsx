@@ -9,6 +9,7 @@ import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import ForgotPassword from "./pages/ForgotPassword";
 import Contact from "./pages/Contact";
+import ProductDetails from "./pages/ProductDetails";
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:id" element={<ProductDetails />} />
           <Route path="/new-arrivals" element={<NewArivals />} />
           <Route path="/categories" element={<Categories />} />
           <Route path="/add-product" element={<AddProduct />} />

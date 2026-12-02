@@ -1,11 +1,13 @@
 import { ShoppingCart } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const Card = ({ item }) => {
 
-  const {title, image, description, price, category, stock} = item;
+  const {title, image, description, price, category, stock,_id} = item;
 
   return (
-    <div className="group w-full overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <NavLink to={`/shop/${_id}`}>
+      <div className="group w-full overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gray-50 p-2">
         <img
           src={image}
@@ -40,6 +42,7 @@ const Card = ({ item }) => {
         </button>
       </div>
     </div>
+    </NavLink>
   );
 };
 
