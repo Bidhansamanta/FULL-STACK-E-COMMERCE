@@ -39,23 +39,13 @@ const AddProduct = () => {
         },
       );
 
-      // const data = await res.json();
-
-      // if (!res.ok) {
-      //   throw new Error(data.message || "Product creation failed");
-      // }
       const responseText = await res.text();
-
-      console.log("Status:", res.status);
-      console.log("Backend Response:", responseText);
 
       if (!res.ok) {
         throw new Error(responseText || "Product creation failed");
       }
 
       const data = JSON.parse(responseText);
-      console.log("Product created successfully:", data);
-      console.log("Product created successfully", data);
 
       alert("Product added successfully!");
 
