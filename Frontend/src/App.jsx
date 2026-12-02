@@ -9,7 +9,9 @@ import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import ForgotPassword from "./pages/ForgotPassword";
 import Contact from "./pages/Contact";
-import ProductDetails from "./pages/ProductDetails";
+import ProductDetails from "./components/ProductDetails";
+import CategoryName from "./pages/CategoryName";
+
 
 const App = () => {
   return (
@@ -21,6 +23,7 @@ const App = () => {
           <Route path="/shop/:id" element={<ProductDetails />} />
           <Route path="/new-arrivals" element={<NewArivals />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/categories/:categoryName" element={<CategoryName />} />
           <Route path="/add-product" element={<AddProduct />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />

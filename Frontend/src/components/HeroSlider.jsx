@@ -81,7 +81,7 @@ const HeroSlider = () => {
 
   return (
     <>
-      <section className="w-full px-3 sm:px-5 md:px-8 mt-2">
+      <section className="w-full px-3 sm:px-5 md:px-8  bg-gray-500 my-2">
         <div className="relative w-full h-[420px] sm:h-[500px] md:h-[600px] lg:h-[650px] overflow-hidden rounded-sm group">
           {/* Background Image */}
           <img
@@ -178,7 +178,6 @@ const HeroSlider = () => {
           </div>
         </div>
       </section>
-      <div className="mt-4 h-px w-full bg-gray-300" />
     </>
   );
 };

@@ -1,4 +1,5 @@
-import { ShoppingCart } from "lucide-react";
+
+import { ShoppingCart, Heart } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const Card = ({ item }) => {
@@ -14,6 +15,17 @@ const Card = ({ item }) => {
           alt={title}
           className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-100"
         />
+
+        {/* Wishlist Icon */}
+        <button
+          type="button"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-red-50"
+        >
+          <Heart
+            size={19}
+            className="text-gray-600 transition hover:fill-red-500 hover:text-red-500"
+          />
+        </button>
       </div>
       <div className="p-2 sm:p-3">
         <div className="flex justify-between items-center text-center">

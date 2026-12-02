@@ -7,10 +7,10 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
 
   const navLinkStyle = ({ isActive }) =>
-    isActive ? "text-green-600" : "text-gray-800 hover:text-green-600";
+    isActive ? "text-red-800" : "text-gray-800";
 
   return (
-    <nav className="w-full bg-[#f5f5f6] border-b border-gray-200 z-50 sticky top-0">
+    <nav className="w-full bg-[#8080b9] border-b border-gray-200 z-50 sticky top-0">
       {/* Main Navbar */}
       <div className="max-w-[1400px] mx-auto min-h-[65px] px-4 md:px-8 flex items-center justify-between gap-4">
         {/* Mobile Menu + Logo */}
@@ -25,7 +25,7 @@ const Header = () => {
           {/* Logo */}
           <NavLink to="/">
             <h1 className="text-xl sm:text-2xl font-extrabold">
-              SHOP<span className="text-green-600">ORA</span>
+              SHOP<span className="text-red-600">ORA</span>
             </h1>
           </NavLink>
         </div>
@@ -76,14 +76,14 @@ const Header = () => {
 
           {/* Wishlist */}
           <NavLink to="/wishlist">
-            <button className="hidden sm:block text-gray-800 hover:text-green-600 transition">
+            <button className="hidden sm:block text-gray-800 hover:text-red-600 transition">
               <Heart size={20} strokeWidth={1.8} />
             </button>
           </NavLink>
 
           {/* Cart */}
           <NavLink to="/cart">
-            <button className="relative text-gray-800 hover:text-green-600">
+            <button className="relative text-gray-800 hover:text-red-600">
               <ShoppingBag size={20} strokeWidth={1.8} />
 
               <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
@@ -93,7 +93,7 @@ const Header = () => {
           </NavLink>
 
           <NavLink to="/profile">
-            <button className="text-gray-800 hover:text-green-600 transition">
+            <button className="text-gray-800 hover:text-red-600 transition">
               <UserRound size={20} strokeWidth={1.8} />
             </button>
           </NavLink>

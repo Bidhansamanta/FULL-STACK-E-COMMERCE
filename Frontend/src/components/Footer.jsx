@@ -11,7 +11,7 @@ const Footer = () => {
           {/* Brand Section */}
           <div>
             <h2 className="text-2xl font-bold mb-4">
-              Shop<span className="text-blue-500">Zone</span>
+              Shop<span className="text-red-600">Ora</span>
             </h2>
 
             <p className="text-gray-400 text-sm leading-7">
