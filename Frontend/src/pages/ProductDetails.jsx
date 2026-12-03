@@ -1,6 +1,12 @@
-
 import { useContext } from "react";
-import { ArrowLeft, Package, Truck, ShieldCheck, Heart } from "lucide-react";
+import {
+  ArrowLeft,
+  Package,
+  Truck,
+  ShieldCheck,
+  Heart,
+  ShoppingCart,
+} from "lucide-react";
 import { NavLink, useParams } from "react-router-dom";
 import { ProductContext } from "../context/ProductContext";
 
@@ -89,6 +95,13 @@ const ProductDetails = () => {
               <p className="text-sm leading-7 text-gray-600 sm:text-base">
                 {item.description}
               </p>
+              <button
+                onClick={() => onAddToCart?.(item)}
+                className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg bg-black px-3 py-2 text-xs sm:text-sm font-semibold text-white transition-colors duration-300 hover:bg-gray-800 active:scale-[0.98]"
+              >
+                <ShoppingCart size={15} />
+                Add to Cart
+              </button>
             </div>
 
             {/* Additional Information */}

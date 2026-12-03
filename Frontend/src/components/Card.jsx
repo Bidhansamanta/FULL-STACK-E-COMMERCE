@@ -1,4 +1,4 @@
-import { ShoppingCart, Heart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const Card = ({ item }) => {

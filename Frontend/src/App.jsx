@@ -9,8 +9,8 @@ import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import ForgotPassword from "./pages/ForgotPassword";
 import Contact from "./pages/Contact";
-import ProductDetails from "./components/ProductDetails";
 import CategoryName from "./pages/CategoryName";
+import ProductDetails from "./pages/ProductDetails";
 
 
 
