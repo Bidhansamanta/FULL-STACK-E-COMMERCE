@@ -13,6 +13,7 @@ import ProductDetails from "./components/ProductDetails";
 import CategoryName from "./pages/CategoryName";
 
 
+
 const App = () => {
   return (
     <>
