@@ -10,16 +10,13 @@ import {
   registerUser,
   updateUser,
 } from "../controller/auth.controller.js";
-import {
-  loginValidator,
-  registrationValidator,
-} from "../validator/auth.validator.js";
+
 import { checkRole, verifyJWT } from "../middleware/verifyJWT.js";
 
 const router = Router();
 
-router.route("/register-user").post(registrationValidator(), registerUser);
-router.route("/login-user").post(loginValidator(), loginUser);
+router.route("/register-user").post(registerUser);
+router.route("/login-user").post(loginUser);
 router.route("/logout-user").get(verifyJWT, logoutUser);
 router.route("/all-user").get(verifyJWT, checkRole, getAllUser);
 router.route("/all-user/:userId").get(verifyJWT, getUserById);

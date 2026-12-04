@@ -1,75 +1,110 @@
 import { User } from "../models/user.model.js";
 import { asyncHandler } from "../utils/asyncHanlder.js";
-import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import nodemailer from "nodemailer";
+import { hashPassword, comparePassword } from "../utils/userPassword.js";
+import { ApiError } from "../utils/ApiError.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
 
 // Register User
 const registerUser = asyncHandler(async (req, res) => {
   const { userName, email, password } = req.body;
 
-  const isEmailAlreadyExits = await User.findOne({ email });
-
-  if (isEmailAlreadyExits) {
-    throw new Error("This Phone Number is Already Exits");
+  // 1. Check required fields
+  if (!userName || !email || !password) {
+    throw new ApiError(400, "All fields are required");
   }
 
-  // const hashPassword = await bcrypt.hash(password, 10);
+  // 2. Check existing user
+  const isEmailAlreadyExists = await User.findOne({ email });
 
+  if (isEmailAlreadyExists) {
+    throw new ApiError(409, "This Email Already Exists");
+  }
+
+  // 3. Hash password
+  const hashedPassword = await hashPassword(password);
+
+  // 4. Create new user
   const newUser = await User.create({
     userName,
     email,
-    password,
+    password: hashedPassword,
   });
 
   if (!newUser) {
-    return res.status(500).json({
-      msg: "Internal Server Error",
-    });
+    throw new ApiError(500, "User Registration Failed");
   }
 
-  return res.status(201).json({
-    msg: "User Register Successfully",
-    newUser,
-  });
+  // 5. Remove password from response
+  const userInfo = await User.findById(newUser._id).select(
+    "-password -refreshToken",
+  );
+
+  // 6. Send response
+  return res
+    .status(201)
+    .json(new ApiResponse(201, "User Registered Successfully", { userInfo }));
 });
 
 // Login User
 const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
+  // 1. Validate fields
   if (!email || !password) {
-    throw new Error("All field are required to procced");
+    throw new ApiError(400, "All fields are required");
   }
 
-  const userInfo = await User.findOne({ email });
+  // 2. Find user
+  const userInfo = await User.findOne({
+    email: email.trim().toLowerCase(),
+  }).select("+password");
 
   if (!userInfo) {
-    throw new Error("User Not Found");
+    throw new ApiError(404, "User not found");
   }
 
-  const isPasswordCorrect = await bcrypt.compare(password, userInfo.password);
+  // 3. Compare password
+  const isPasswordCorrect = await comparePassword(password, userInfo.password);
 
   if (!isPasswordCorrect) {
-    throw new Error("Password is InCorrect");
+    throw new ApiError(401, "Password is Incorrect");
   }
 
+  // 4. Generate refresh token
   const refreshToken = jwt.sign({ id: userInfo._id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_SECRET_IN,
   });
 
+  // 5. Save refresh token
   userInfo.refreshToken = refreshToken;
-  await userInfo.save({ validateBeforeSave: false });
 
+  await userInfo.save({
+    validateBeforeSave: false,
+  });
+
+  // 6. Cookie options
   const options = {
     httpOnly: true,
-    secure: true,
+    secure: false,
+    sameSite: "lax",
   };
 
+  // 7. Remove sensitive fields
+  const loggedInUser = await User.findById(userInfo._id).select(
+    "-password -refreshToken",
+  );
+
+  // 8. Send response
   return res
     .status(200)
     .cookie("refreshToken", refreshToken, options)
-    .json({ message: "User Logged In Successfully", userInfo });
+    .json(
+      new ApiResponse(200, "User Logged In Successfully", {
+        userInfo: loggedInUser,
+      }),
+    );
 });
 
 // Logout User

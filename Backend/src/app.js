@@ -30,6 +30,7 @@ app.use(
 app.use(
   cors({
     origin: process.env.FORNTEND_URL,
+    credentials: true,
     methods: ["GET", "POST", "PUT", "UPDATE", "DELETE"],
   }),
 );
