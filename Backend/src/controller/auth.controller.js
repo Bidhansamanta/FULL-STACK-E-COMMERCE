@@ -6,210 +6,173 @@ import nodemailer from "nodemailer";
 
 // Register User
 const registerUser = asyncHandler(async (req, res) => {
-  try {
-    const { userName, email, password } = req.body;
+  const { userName, email, password } = req.body;
 
-    const isPhoneNumberAlreadyExits = await User.findOne({ phoneNumber });
+  const isEmailAlreadyExits = await User.findOne({ email });
 
-    if (isPhoneNumberAlreadyExits) {
-      throw new Error("This Phone Number is Already Exits");
-    }
-
-    const hashPassword = await bcrypt.hash(password, 10);
-
-    const newUser = await User.create({
-      userName,
-      email,
-      password: hashPassword,
-    });
-
-    if (!newUser) {
-      return res.status(500).json({
-        msg: "Internal Server Error",
-      });
-    }
-
-    return res.status(201).json({
-      msg: "User Register Successfully",
-      newUser,
-    });
-  } catch (error) {
-    console.log(`Error while creating User ${error}`);
+  if (isEmailAlreadyExits) {
+    throw new Error("This Phone Number is Already Exits");
   }
+
+  // const hashPassword = await bcrypt.hash(password, 10);
+
+  const newUser = await User.create({
+    userName,
+    email,
+    password,
+  });
+
+  if (!newUser) {
+    return res.status(500).json({
+      msg: "Internal Server Error",
+    });
+  }
+
+  return res.status(201).json({
+    msg: "User Register Successfully",
+    newUser,
+  });
 });
 
 // Login User
 const loginUser = asyncHandler(async (req, res) => {
-  try {
-    const { email, password } = req.body;
+  const { email, password } = req.body;
 
-    if (!email || !password) {
-      throw new Error("All field are required to procced");
-    }
-
-    const userInfo = await User.findOne({ email });
-
-    if (!userInfo) {
-      throw new Error("User Not Found");
-    }
-
-    const isPasswordCorrect = await bcrypt.compare(password, userInfo.password);
-
-    if (!isPasswordCorrect) {
-      throw new Error("Password is InCorrect");
-    }
-
-    const refreshToken = jwt.sign(
-      { id: userInfo._id },
-      process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_SECRET_IN },
-    );
-
-    userInfo.refreshToken = refreshToken;
-    await userInfo.save({ validateBeforeSave: false });
-
-    const options = {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: false,
-    };
-
-    return res
-      .status(200)
-      .cookie("refreshToken", refreshToken, options)
-      .json({ message: "User Logged In Successfully", userInfo });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
+  if (!email || !password) {
+    throw new Error("All field are required to procced");
   }
+
+  const userInfo = await User.findOne({ email });
+
+  if (!userInfo) {
+    throw new Error("User Not Found");
+  }
+
+  const isPasswordCorrect = await bcrypt.compare(password, userInfo.password);
+
+  if (!isPasswordCorrect) {
+    throw new Error("Password is InCorrect");
+  }
+
+  const refreshToken = jwt.sign({ id: userInfo._id }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_SECRET_IN,
+  });
+
+  userInfo.refreshToken = refreshToken;
+  await userInfo.save({ validateBeforeSave: false });
+
+  const options = {
+    httpOnly: true,
+    secure: true,
+  };
+
+  return res
+    .status(200)
+    .cookie("refreshToken", refreshToken, options)
+    .json({ message: "User Logged In Successfully", userInfo });
 });
 
 // Logout User
 const logoutUser = asyncHandler(async (req, res) => {
-  try {
-    await User.findByIdAndUpdate(
-      req.user_id,
-      { $set: { refreshToken: undefined } },
-      { runValidators: "after" },
-    );
+  await User.findByIdAndUpdate(
+    req.user_id,
+    { $set: { refreshToken: undefined } },
+    { runValidators: "after" },
+  );
 
-    const options = {
-      httpOnly: true,
-      secure: true,
-    };
+  const options = {
+    httpOnly: true,
+    secure: true,
+  };
 
-    return res
-      .status(200)
-      .clearCookie("refreshToken", options)
-      .json({ message: "User Logged Out Successfully" });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
-  }
+  return res
+    .status(200)
+    .clearCookie("refreshToken", options)
+    .json({ message: "User Logged Out Successfully" });
 });
 
 // All User
 const getAllUser = asyncHandler(async (req, res) => {
-  try {
-    const allUser = await User.find().select("-password -refreshToken");
+  const allUser = await User.find().select("-password -refreshToken");
 
-    return res
-      .status(200)
-      .json({ message: "All User for Super Admin", allUser });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
-  }
+  return res.status(200).json({ message: "All User for Super Admin", allUser });
 });
 
 // Get User By Id
 const getUserById = asyncHandler(async (req, res) => {
-  try {
-    const { userId } = req.params;
+  const { userId } = req.params;
 
-    if (!userId) {
-      throw new Error("User Id Not Found");
-    }
-
-    const user = await User.findById(userId).select("-password -refreshToken");
-
-    if (!user) {
-      throw new Error("User Not Found");
-    }
-
-    return res.status(200).json({ message: "User Fetch Successfully", user });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
+  if (!userId) {
+    throw new Error("User Id Not Found");
   }
+
+  const user = await User.findById(userId).select("-password -refreshToken");
+
+  if (!user) {
+    throw new Error("User Not Found");
+  }
+
+  return res.status(200).json({ message: "User Fetch Successfully", user });
 });
 
 // Get Profile
 const getProfile = asyncHandler(async (req, res) => {
-  try {
-    const userId = req.user;
+  const userId = req.user;
 
-    if (!userId) {
-      throw new Error("User Id Not Found");
-    }
-
-    const user = await User.findById(userId).select("-password -refreshToken");
-
-    if (!user) {
-      throw new Error("Error Whitle creating User");
-    }
-
-    return res
-      .status(200)
-      .json({ message: "Get Profile Fetch Successfully", user });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
+  if (!userId) {
+    throw new Error("User Id Not Found");
   }
+
+  const user = await User.findById(userId).select("-password -refreshToken");
+
+  if (!user) {
+    throw new Error("Error Whitle creating User");
+  }
+
+  return res
+    .status(200)
+    .json({ message: "Get Profile Fetch Successfully", user });
 });
 
 // Update User
 const updateUser = asyncHandler(async (req, res) => {
-  try {
-    const { userId } = req.params;
+  const { userId } = req.params;
 
-    if (!userId) {
-      throw new Error("User Id Not Found");
-    }
-
-    const updatedUser = await User.findByIdAndUpdate(userId);
-
-    if (!updatedUser) {
-      throw new Error("Internal Server Error");
-    }
-
-    Object.assign(updatedUser, req.body);
-    await updatedUser.save({ validateBeforeSave: false });
-
-    return res
-      .status(200)
-      .json({ message: "User Updated Successfully", updatedUser });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
+  if (!userId) {
+    throw new Error("User Id Not Found");
   }
+
+  const updatedUser = await User.findByIdAndUpdate(userId);
+
+  if (!updatedUser) {
+    throw new Error("Internal Server Error");
+  }
+
+  Object.assign(updatedUser, req.body);
+  await updatedUser.save({ validateBeforeSave: false });
+
+  return res
+    .status(200)
+    .json({ message: "User Updated Successfully", updatedUser });
 });
 
 // Delete User
 const deleteUser = asyncHandler(async (req, res) => {
-  try {
-    const { userId } = req.params;
+  const { userId } = req.params;
 
-    if (!userId) {
-      throw new Error("User Id Not Found");
-    }
-
-    const deletedUser = await User.findByIdAndDelete(userId);
-
-    if (!deletedUser) {
-      throw new Error("Internal Server Error");
-    }
-
-    return res
-      .status(200)
-      .json({ message: "User Deleted Successfully", deletedUser });
-  } catch (error) {
-    throw new Error("Internal Server Error", error);
+  if (!userId) {
+    throw new Error("User Id Not Found");
   }
+
+  const deletedUser = await User.findByIdAndDelete(userId);
+
+  if (!deletedUser) {
+    throw new Error("Internal Server Error");
+  }
+
+  return res
+    .status(200)
+    .json({ message: "User Deleted Successfully", deletedUser });
 });
 
 // Forgot Password

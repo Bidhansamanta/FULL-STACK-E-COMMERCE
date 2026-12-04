@@ -34,12 +34,11 @@ const SignUp = () => {
 
       const data = await res.json();
 
-      console.log("Status:", res.status);
-      console.log("Backend Response:", data);
-
       if (!res.ok) {
         throw new Error(data.message || data.error || "Registration failed");
       }
+
+      alert("User Registered Successfully");
 
       setUserInfo({
         userName: "",
