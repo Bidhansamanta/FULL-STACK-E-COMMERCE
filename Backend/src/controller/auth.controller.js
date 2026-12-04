@@ -6,47 +6,35 @@ import nodemailer from "nodemailer";
 
 // Register User
 const registerUser = asyncHandler(async (req, res) => {
-  const { userName, email, password } = req.body;
-
-  if (!userName || !email || !password) {
-    throw new Error("All field are required to procced");
-  }
-
-  const isEmailAlreadyExtis = await User.findOne({ email });
-
-  if (isEmailAlreadyExtis) {
-    throw new Error("This Email are Already Exits");
-  }
-
-  const newUser = await User.create({
-    userName,
-    email,
-    password,
-  });
   try {
-    const transporter = nodemailer.createTransport({
-      host: process.env.MAILTRAP_HOST,
-      port: Number(process.env.MAILTRAP_PORT),
-      auth: {
-        user: process.env.MAILTRAP_USERNAME,
-        pass: process.env.MAILTRAP_PASSWORD,
-      },
+    const { userName, email, password } = req.body;
+
+    const isPhoneNumberAlreadyExits = await User.findOne({ phoneNumber });
+
+    if (isPhoneNumberAlreadyExits) {
+      throw new Error("This Phone Number is Already Exits");
+    }
+
+    const hashPassword = await bcrypt.hash(password, 10);
+
+    const newUser = await User.create({
+      userName,
+      email,
+      password: hashPassword,
     });
 
-    const mailtrapOptions = {
-      from: process.env.MAILTRAP_SENDEREMAIL,
-      to: email,
-      subject: `${userName} Registered Successfully`,
-      text: `Hello ${userName},Welcome to our website! Your account has been registered successfully. Thank you for joining us.Best Regards,Our Team`,
-    };
+    if (!newUser) {
+      return res.status(500).json({
+        msg: "Internal Server Error",
+      });
+    }
 
-    await transporter.sendMail(mailtrapOptions);
-
-    return res
-      .status(201)
-      .json({ message: "User Registered Successfully", newUser });
+    return res.status(201).json({
+      msg: "User Register Successfully",
+      newUser,
+    });
   } catch (error) {
-    throw new Error("Internal Server Error", error);
+    console.log(`Error while creating User ${error}`);
   }
 });
 
