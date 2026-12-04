@@ -5,6 +5,7 @@ import nodemailer from "nodemailer";
 import { hashPassword, comparePassword } from "../utils/userPassword.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
+import mongoose from "mongoose";
 
 // Register User
 const registerUser = asyncHandler(async (req, res) => {
@@ -130,7 +131,12 @@ const logoutUser = asyncHandler(async (req, res) => {
 const getAllUser = asyncHandler(async (req, res) => {
   const allUser = await User.find().select("-password -refreshToken");
 
-  return res.status(200).json({ message: "All User for Super Admin", allUser });
+  // Send response
+  return res.status(200).json(
+    new ApiResponse(200, "All Users Fetched Successfully", {
+      users: allUser,
+    }),
+  );
 });
 
 // Get User By Id
@@ -138,16 +144,20 @@ const getUserById = asyncHandler(async (req, res) => {
   const { userId } = req.params;
 
   if (!userId) {
-    throw new Error("User Id Not Found");
+    throw new ApiError(404, "User Id Not Found");
   }
 
   const user = await User.findById(userId).select("-password -refreshToken");
 
   if (!user) {
-    throw new Error("User Not Found");
+    throw new ApiError(404, "User Not Found");
   }
 
-  return res.status(200).json({ message: "User Fetch Successfully", user });
+  return res.status(200).json(
+    new ApiResponse(200, "User Fetched Successfully", {
+      user,
+    }),
+  );
 });
 
 // Get Profile
@@ -155,18 +165,20 @@ const getProfile = asyncHandler(async (req, res) => {
   const userId = req.user;
 
   if (!userId) {
-    throw new Error("User Id Not Found");
+    throw new ApiError(404, "User Id Not Found");
   }
 
   const user = await User.findById(userId).select("-password -refreshToken");
 
   if (!user) {
-    throw new Error("Error Whitle creating User");
+    throw new ApiError(404, "Error Whitle creating User");
   }
 
-  return res
-    .status(200)
-    .json({ message: "Get Profile Fetch Successfully", user });
+  return res.status(200).json(
+    new ApiResponse(200, "Profile Fetched Successfully", {
+      user,
+    }),
+  );
 });
 
 // Update User
@@ -174,13 +186,13 @@ const updateUser = asyncHandler(async (req, res) => {
   const { userId } = req.params;
 
   if (!userId) {
-    throw new Error("User Id Not Found");
+    throw new ApiError(404, "User Id Not Found");
   }
 
   const updatedUser = await User.findByIdAndUpdate(userId);
 
   if (!updatedUser) {
-    throw new Error("Internal Server Error");
+    throw new ApiError(404, "Internal Server Error");
   }
 
   Object.assign(updatedUser, req.body);
@@ -188,50 +200,81 @@ const updateUser = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .json({ message: "User Updated Successfully", updatedUser });
+    .json(
+      new ApiResponse(200, "User Updated Successfully", { user: updatedUser }),
+    );
 });
 
 // Delete User
 const deleteUser = asyncHandler(async (req, res) => {
   const { userId } = req.params;
 
+  // 1. Check User ID
   if (!userId) {
-    throw new Error("User Id Not Found");
+    throw new ApiError(400, "User ID is Required");
   }
 
+  // 2. Validate MongoDB ObjectId
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    throw new ApiError(400, "Invalid User ID");
+  }
+
+  // 3. Find and Delete User
   const deletedUser = await User.findByIdAndDelete(userId);
 
   if (!deletedUser) {
-    throw new Error("Internal Server Error");
+    throw new ApiError(404, "User Not Found");
   }
 
+  // 4. Remove sensitive information
+  const userInfo = {
+    _id: deletedUser._id,
+    userName: deletedUser.userName,
+    email: deletedUser.email,
+    role: deletedUser.role,
+  };
+
+  // 5. Send Response
   return res
     .status(200)
-    .json({ message: "User Deleted Successfully", deletedUser });
+    .json(
+      new ApiResponse(200, "User Deleted Successfully", { user: userInfo }),
+    );
 });
 
 // Forgot Password
+
 const forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
 
+  // 1. Validate Email
   if (!email) {
-    throw new Error("Email is Required");
+    throw new ApiError(400, "Email is Required");
   }
 
-  const requestedUser = await User.findOne({ email });
+  // 2. Find User
+  const requestedUser = await User.findOne({
+    email: email.trim().toLowerCase(),
+  });
 
   if (!requestedUser) {
-    throw new Error("Requested Email Not found");
+    throw new ApiError(404, "User Not Found");
   }
 
+  // 3. Generate Temporary Token
   const { unHashToken, hashToken, tokenExpiry } =
-    requestedUser.genarateTemporaryToken();
+    requestedUser.generateTemporaryToken();
 
+  // 4. Save Hashed Token
   requestedUser.forgotPassword = hashToken;
   requestedUser.forgotPasswordTokenExpiry = tokenExpiry;
-  await requestedUser.save({ validateBeforeSave: false });
+
+  await requestedUser.save({
+    validateBeforeSave: false,
+  });
 
   try {
+    // 5. Create Transporter
     const transporter = nodemailer.createTransport({
       host: process.env.MAILTRAP_HOST,
       port: Number(process.env.MAILTRAP_PORT),
@@ -241,20 +284,41 @@ const forgotPassword = asyncHandler(async (req, res) => {
       },
     });
 
-    const mailtrapOptions = {
+    // 6. Email Options
+    const mailOptions = {
       from: process.env.MAILTRAP_SENDEREMAIL,
       to: requestedUser.email,
       subject: "Reset Password Request",
-      text: `Please use the following link to reset your password : ${process.env.BASE_URL}/api/v1/user/reset-password/${unHashToken}. \n\n This link will expire in 20 minutes. \n\n If you didn't requested to reset your password then please ignore this message`,
+      text: `
+        Please use the following link to reset your password:
+
+        ${process.env.BASE_URL}/api/v1/user/reset-password/${unHashToken}
+
+        This link will expire in 20 minutes.
+
+        If you did not request a password reset, please ignore this email.
+      `,
     };
 
-    await transporter.sendMail(mailtrapOptions);
+    // 7. Send Email
+    await transporter.sendMail(mailOptions);
 
-    return res
-      .status(200)
-      .json({ message: `Email send Successfully, ${requestedUser.email}` });
+    // 8. Send Response
+    return res.status(200).json({
+      message: "Password Reset Email Sent Successfully",
+    });
   } catch (error) {
-    throw new Error("Internal Server Error", error);
+    // 9. Clear Token if Email Sending Fails
+    requestedUser.forgotPassword = undefined;
+    requestedUser.forgotPasswordTokenExpiry = undefined;
+
+    await requestedUser.save({
+      validateBeforeSave: false,
+    });
+
+    console.error("Email Sending Error:", error);
+
+    throw new ApiError(500, "Unable to Send Password Reset Email");
   }
 });
 
