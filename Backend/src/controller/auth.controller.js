@@ -243,7 +243,6 @@ const deleteUser = asyncHandler(async (req, res) => {
 });
 
 // Forgot Password
-
 const forgotPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
 

@@ -12,11 +12,15 @@ import {
 } from "../controller/auth.controller.js";
 
 import { checkRole, verifyJWT } from "../middleware/verifyJWT.js";
+import {
+  loginUserValidator,
+  userRegistrationValidator,
+} from "../validator/index.js";
 
 const router = Router();
 
-router.route("/register-user").post(registerUser);
-router.route("/login-user").post(loginUser);
+router.route("/register-user").post(userRegistrationValidator(), registerUser);
+router.route("/login-user").post(loginUserValidator(), loginUser);
 router.route("/logout-user").get(verifyJWT, logoutUser);
 router.route("/all-user").get(verifyJWT, checkRole, getAllUser);
 router.route("/all-user/:userId").get(verifyJWT, getUserById);
