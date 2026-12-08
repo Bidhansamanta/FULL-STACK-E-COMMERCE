@@ -14,7 +14,7 @@ const userRegistrationValidator = () => {
       .withMessage("User Name is required to proceed")
       .isLength({ min: 3, max: 13 })
       .withMessage(
-        "userName should be at least of 3 Chars and should not exceed 13 chars"
+        "userName should be at least of 3 Chars and should not exceed 13 chars",
       ),
     body("password")
       .trim()
@@ -22,7 +22,7 @@ const userRegistrationValidator = () => {
       .withMessage("Password Field can not be empty")
       .isLength({ min: 8, max: 15 })
       .withMessage(
-        "Password should be at least of 8 Chars and should not exceed 15 chars"
+        "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
   ];
 };
@@ -41,7 +41,7 @@ const loginUserValidator = () => {
       .withMessage("Password Field can not be empty")
       .isLength({ min: 8, max: 15 })
       .withMessage(
-        "Password should be at least of 8 Chars and should not exceed 15 chars"
+        "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
   ];
 };
@@ -54,7 +54,7 @@ const updatePasswordValidator = () => {
       .withMessage("Password Field can not be empty")
       .isLength({ min: 8, max: 15 })
       .withMessage(
-        "Password should be at least of 8 Chars and should not exceed 15 chars"
+        "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
     body("newPassword")
       .trim()
@@ -62,7 +62,7 @@ const updatePasswordValidator = () => {
       .withMessage("Password Field can not be empty")
       .isLength({ min: 8, max: 15 })
       .withMessage(
-        "Password should be at least of 8 Chars and should not exceed 15 chars"
+        "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
     body("confirmPassword")
       .trim()
@@ -70,7 +70,7 @@ const updatePasswordValidator = () => {
       .withMessage("Password Field can not be empty")
       .isLength({ min: 8, max: 15 })
       .withMessage(
-        "Password should be at least of 8 Chars and should not exceed 15 chars"
+        "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
   ];
 };

@@ -12,12 +12,19 @@ import {
   verifyJWT,
 } from "../middleware/verifyJWT.js";
 import { upload } from "../middleware/multer.middleware.js";
+import { productValidator } from "../validator/index.js";
 
 const router = Router();
 
 router
   .route("/create-product")
-  .post(verifyJWT, adminCheckRole, upload.single("image"), createProduct);
+  .post(
+    verifyJWT,
+    adminCheckRole,
+    upload.single("image"),
+    productValidator(),
+    createProduct,
+  );
 router.route("/all-products").get(getAllProducts);
 router.route("/all-products/:productId").get(getProductById);
 router
