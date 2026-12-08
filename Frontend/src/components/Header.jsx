@@ -1,15 +1,7 @@
-
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
-import {
-  Search,
-  Heart,
-  ShoppingBag,
-  UserRound,
-  Menu,
-  X,
-} from "lucide-react";
+import { Search, Heart, ShoppingBag, UserRound, Menu, X } from "lucide-react";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,6 +11,7 @@ const Header = () => {
     { name: "Home", path: "/" },
     { name: "Shop", path: "/shop" },
     { name: "New Arrivals", path: "/newarrivals" },
+    { name: "Categories", path: "/categories" },
     { name: "About", path: "/about" },
   ];
 
@@ -32,13 +25,10 @@ const Header = () => {
   return (
     <header className="w-full bg-[#f8f8f8] border-b border-gray-200 sticky top-0 z-50">
       <div className="max-w-[1500px] mx-auto px-4 md:px-8">
-
         {/* Main Navbar */}
         <div className="h-[75px] flex items-center justify-between">
-
           {/* Left Side: Hamburger + Logo */}
           <div className="flex items-center gap-3 md:gap-5">
-
             {/* Hamburger - Only Mobile & Tablet */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -75,7 +65,6 @@ const Header = () => {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-3 md:gap-5">
-
             {/* Desktop Search */}
             <div className="hidden sm:flex items-center bg-white rounded-full px-4 py-2 w-[150px] md:w-[190px] border border-gray-200 focus-within:border-gray-400 transition">
               <Search size={16} className="text-gray-500 shrink-0" />
@@ -129,9 +118,7 @@ const Header = () => {
               aria-label="Profile"
               className={({ isActive }) =>
                 `sm:hidden transition ${
-                  isActive
-                    ? "text-black"
-                    : "text-gray-700 hover:text-black"
+                  isActive ? "text-black" : "text-gray-700 hover:text-black"
                 }`
               }
             >
@@ -186,7 +173,6 @@ const Header = () => {
         {/* Mobile & Tablet Navigation Dropdown */}
         {isMenuOpen && (
           <div className="lg:hidden border-t border-gray-200 py-5">
-
             {/* Navigation Links */}
             <nav className="flex flex-col gap-5">
               {navLinks.map((link) => (
@@ -197,9 +183,7 @@ const Header = () => {
                   onClick={closeMenu}
                   className={({ isActive }) =>
                     `text-sm font-medium transition ${
-                      isActive
-                        ? "text-black"
-                        : "text-gray-600 hover:text-black"
+                      isActive ? "text-black" : "text-gray-600 hover:text-black"
                     }`
                   }
                 >
