@@ -1,67 +1,61 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { NavLink } from "react-router-dom";
+
+const slides = [
+  {
+    id: 1,
+    subtitle: "NEW SEASON COLLECTION",
+    title: "Discover Your\nPerfect Style",
+    description:
+      "Upgrade your lifestyle with our exclusive collection of premium fashion and accessories.",
+    button: "Shop Now",
+    image:
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2000",
+  },
+  {
+    id: 2,
+    subtitle: "PREMIUM ELECTRONICS",
+    title: "Technology Meets\nYour Lifestyle",
+    description:
+      "Explore the latest gadgets and smart devices designed to make your life easier.",
+    button: "Explore Products",
+    image:
+      "https://images.unsplash.com/photo-1498049794561-7780e7231661?q=80&w=2000",
+  },
+  {
+    id: 3,
+    subtitle: "EXCLUSIVE COLLECTION",
+    title: "Elegance In\nEvery Detail",
+    description:
+      "Find something extraordinary with our carefully selected premium collections.",
+    button: "Discover More",
+    image:
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000",
+  },
+  {
+    id: 4,
+    subtitle: "SMART LIFESTYLE COLLECTION",
+    title: "Upgrade Your\nEveryday Life",
+    description:
+      "Discover premium lifestyle products that bring comfort, style and convenience to your everyday routine.",
+    button: "Explore Lifestyle",
+    image:
+      "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=2000",
+  },
+  {
+    id: 5,
+    subtitle: "TRENDING FASHION",
+    title: "Make Every\nMoment Stylish",
+    description:
+      "Explore trending fashion essentials and express your personality with confidence.",
+    button: "Shop Fashion",
+    image:
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2000",
+  },
+];
 
 const Slider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
-
-  const slides = [
-    {
-      id: 1,
-      title: "Upgrade Your Lifestyle",
-      subtitle: "LATEST COLLECTION 2026",
-      description:
-        "Discover premium products designed to make your everyday life better.",
-      image:
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600",
-      button: "Shop Collection",
-      bg: "bg-black/45",
-    },
-    {
-      id: 2,
-      title: "Style That Speaks",
-      subtitle: "NEW FASHION ARRIVALS",
-      description:
-        "Explore the latest fashion trends and redefine your personal style.",
-      image:
-        "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600",
-      button: "Explore Fashion",
-      bg: "bg-black/40",
-    },
-    {
-      id: 3,
-      title: "Technology Meets Future",
-      subtitle: "SMARTER LIVING STARTS HERE",
-      description:
-        "Experience powerful technology and discover your next favorite gadget.",
-      image:
-        "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1600",
-      button: "Explore Electronics",
-      bg: "bg-black/50",
-    },
-    {
-      id: 4,
-      title: "Make Your Home Beautiful",
-      subtitle: "HOME & LIVING COLLECTION",
-      description:
-        "Transform your space with beautiful and thoughtfully designed products.",
-      image:
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1600",
-      button: "Discover More",
-      bg: "bg-black/40",
-    },
-    {
-      id: 5,
-      title: "Find Your Perfect Look",
-      subtitle: "EXCLUSIVE COLLECTION",
-      description:
-        "Discover something special with our exclusive collection and amazing deals.",
-      image:
-        "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600",
-      button: "Shop Now",
-      bg: "bg-black/45",
-    },
-  ];
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -71,114 +65,121 @@ const Slider = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
-  const goToSlide = (index) => {
-    setCurrentSlide(index);
-  };
-
-  // Auto Slide
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
+    const interval = setInterval(nextSlide, 5000);
 
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <section className="w-full px-3 sm:px-5 lg:px-8 py-4 sm:py-6">
-      <div className="relative w-full h-[420px] sm:h-[500px] lg:h-[600px] overflow-hidden rounded-2xl sm:rounded-3xl group">
-        {/* Slides */}
+    <section className="relative w-full overflow-hidden bg-[#080808]">
+      {/* Slider */}
+      <div className="relative min-h-[520px] sm:min-h-[600px] lg:min-h-[680px]">
         {slides.map((slide, index) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 transition-opacity duration-1000 ${
               currentSlide === index ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
           >
             {/* Background Image */}
             <img
               src={slide.image}
-              alt={slide.title}
-              className="w-full h-full object-cover object-center"
+              alt={slide.title.replace("\n", " ")}
+              className="absolute inset-0 w-full h-full object-cover"
             />
 
-            {/* Overlay */}
-            <div className={`absolute inset-0 ${slide.bg}`}></div>
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20" />
 
             {/* Content */}
-            <div className="absolute inset-0 flex items-center">
-              <div
-                className={`w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 text-white transition-all duration-700 ${
-                  currentSlide === index
-                    ? "translate-y-0 opacity-100"
-                    : "translate-y-8 opacity-0"
-                }`}
-              >
-                <span className="inline-block text-xs sm:text-sm font-bold tracking-[3px] text-indigo-300 mb-4">
+            <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 min-h-[520px] sm:min-h-[600px] lg:min-h-[680px] flex items-center">
+              <div className="max-w-2xl pt-10">
+                <span className="inline-flex items-center gap-2 text-[#D4AF62] text-xs sm:text-sm tracking-[3px] font-semibold mb-5">
+                  <span className="w-8 h-[1px] bg-[#D4AF62]" />
                   {slide.subtitle}
                 </span>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold max-w-2xl leading-tight">
+                <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] whitespace-pre-line">
                   {slide.title}
+                  <span className="text-[#D4AF62]">.</span>
                 </h1>
 
-                <p className="text-gray-200 text-sm sm:text-base lg:text-lg max-w-xl mt-5 leading-relaxed">
+                <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-7 mt-6 max-w-lg">
                   {slide.description}
                 </p>
 
-                <NavLink to="/shop">
-                  <button
-                    type="button"
-                    className="mt-8 inline-flex items-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white px-6 sm:px-8 py-3.5 rounded-xl font-semibold transition duration-300 shadow-lg"
-                  >
+                {/* Buttons */}
+                <div className="flex flex-wrap items-center gap-4 mt-9">
+                  <button className="group flex items-center gap-3 bg-[#D4AF62] text-black px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-bold hover:bg-white transition-all duration-300">
                     {slide.button}
-                    <ArrowRight size={19} />
+                    <ArrowRight
+                      size={18}
+                      className="group-hover:translate-x-1 transition-transform"
+                    />
                   </button>
-                </NavLink>
+
+                  <button className="border border-white/40 text-white px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-semibold hover:border-[#D4AF62] hover:text-[#D4AF62] transition-all duration-300">
+                    View Collection
+                  </button>
+                </div>
+
+                {/* Slide Number */}
+                <div className="flex items-center gap-3 mt-12">
+                  <span className="text-[#D4AF62] text-sm font-semibold">
+                    0{index + 1}
+                  </span>
+                  <div className="w-20 h-[2px] bg-white/30">
+                    <div
+                      className="h-full bg-[#D4AF62] transition-all duration-500"
+                      style={{
+                        width: currentSlide === index ? "100%" : "0%",
+                      }}
+                    />
+                  </div>
+                  <span className="text-gray-400 text-sm">
+                    0{slides.length}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         ))}
+      </div>
 
-        {/* Previous Button */}
+      {/* Navigation Buttons */}
+      <div className="absolute z-20 bottom-8 right-5 sm:right-10 lg:right-16 flex items-center gap-3">
         <button
           onClick={prevSlide}
           aria-label="Previous slide"
-          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white text-white hover:text-gray-900 backdrop-blur-md flex items-center justify-center transition duration-300 opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
+          className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border border-white/40 text-white hover:bg-[#D4AF62] hover:text-black hover:border-[#D4AF62] transition-all"
         >
-          <ChevronLeft size={26} />
+          <ChevronLeft size={22} />
         </button>
 
-        {/* Next Button */}
         <button
           onClick={nextSlide}
           aria-label="Next slide"
-          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white text-white hover:text-gray-900 backdrop-blur-md flex items-center justify-center transition duration-300 opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
+          className="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center border border-white/40 text-white hover:bg-[#D4AF62] hover:text-black hover:border-[#D4AF62] transition-all"
         >
-          <ChevronRight size={26} />
+          <ChevronRight size={22} />
         </button>
+      </div>
 
-        {/* Slide Indicators */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-          {slides.map((slide, index) => (
-            <button
-              key={slide.id}
-              onClick={() => goToSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                currentSlide === index
-                  ? "w-9 bg-indigo-500"
-                  : "w-2.5 bg-white/70 hover:bg-white"
-              }`}
-            />
-          ))}
-        </div>
-
-        {/* Slide Counter */}
-        <div className="absolute bottom-6 right-6 z-20 text-white text-sm font-semibold hidden sm:block">
-          0{currentSlide + 1}
-          <span className="text-white/50 mx-2">/</span>0{slides.length}
-        </div>
+      {/* Dot Indicators */}
+      <div className="absolute z-20 bottom-10 left-5 sm:left-10 lg:left-16 flex items-center gap-2">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.id}
+            onClick={() => setCurrentSlide(index)}
+            aria-label={`Go to slide ${index + 1}`}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              currentSlide === index
+                ? "w-8 bg-[#D4AF62]"
+                : "w-2 bg-white/50 hover:bg-white"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

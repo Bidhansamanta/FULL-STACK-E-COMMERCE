@@ -8,6 +8,10 @@ import SignUp from "./pages/SignUp";
 import Login from "./pages/Login";
 import ForgetPassword from "./pages/ForgetPassword";
 import Categories from "./pages/Categories";
+import Contact from "./pages/Contact";
+import Wishlist from "./pages/Wishlist";
+import Cart from "./pages/Cart";
+import Profile from "./pages/Profile";
 
 const App = () => {
   return (
@@ -21,7 +25,11 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/forgot-password" element={<ForgetPassword />} />
+          <Route path="/forget-password" element={<ForgetPassword />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
       </Routes>
     </>
