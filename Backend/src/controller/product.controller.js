@@ -78,7 +78,7 @@ const getAllProducts = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(
-      new ApiResponse(200, allProducts, "All Products fetched successfully"),
+      new ApiResponse(200, "All Products fetched successfully", allProducts),
     );
 });
 

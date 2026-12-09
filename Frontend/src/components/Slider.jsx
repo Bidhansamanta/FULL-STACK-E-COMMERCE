@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const slides = [
   {
@@ -111,17 +112,21 @@ const Slider = () => {
 
                 {/* Buttons */}
                 <div className="flex flex-wrap items-center gap-4 mt-9">
-                  <button className="group flex items-center gap-3 bg-[#D4AF62] text-black px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-bold hover:bg-white transition-all duration-300">
-                    {slide.button}
-                    <ArrowRight
-                      size={18}
-                      className="group-hover:translate-x-1 transition-transform"
-                    />
-                  </button>
+                  <NavLink to="/shop">
+                    <button className="group flex items-center gap-3 bg-[#D4AF62] text-black px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-bold hover:bg-white transition-all duration-300">
+                      {slide.button}
+                      <ArrowRight
+                        size={18}
+                        className="group-hover:translate-x-1 transition-transform"
+                      />
+                    </button>
+                  </NavLink>
 
-                  <button className="border border-white/40 text-white px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-semibold hover:border-[#D4AF62] hover:text-[#D4AF62] transition-all duration-300">
-                    View Collection
-                  </button>
+                  <NavLink to="/newarrivals">
+                    <button className="border border-white/40 text-white px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-semibold hover:border-[#D4AF62] hover:text-[#D4AF62] transition-all duration-300">
+                      View Collection
+                    </button>
+                  </NavLink>
                 </div>
 
                 {/* Slide Number */}

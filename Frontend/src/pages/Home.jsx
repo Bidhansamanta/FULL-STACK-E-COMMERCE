@@ -1,19 +1,56 @@
+import { useContext } from "react";
 import CategoryCard from "../components/CategoryCard";
 import Slider from "../components/Slider";
+import { ProductContext } from "../context/Product/ProductContext";
+import ProductCard from "../components/ProductCard";
 
+import { ArrowRight } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const Home = () => {
+  const product = useContext(ProductContext);
+
   return (
     <>
+      {/* Hero Slider */}
       <Slider />
+      {/* Featured Categories */}
+      <section className="bg-[#080808] pt-8 pb-8 px-5 sm:px-8 lg:px-12">
+        <div className="flex items-center justify-between gap-3 mb-8">
+          <h1 className="text-white text-2xl sm:text-3xl font-bold">
+            Featured <span className="text-[#D4AF62]">Categories</span>
+          </h1>
 
-      <div className="bg-[#080808] pt-6 pb-10 px-5 sm:px-8 lg:px-12">
-        <h1 className="text-white text-2xl sm:text-3xl font-bold mb-6">
-          Featured <span className="text-[#D4AF62]">Categories</span>
-        </h1>
+          <NavLink
+            to="/categories"
+            className="group flex shrink-0 items-center gap-2 text-[#D4AF62] text-sm sm:text-base font-semibold hover:text-white transition-colors"
+          >
+            View All
+            <ArrowRight
+              size={18}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </NavLink>
+        </div>
 
         <CategoryCard />
-      </div>
+      </section>
+      {/* Featured Products */}
+      <section className="bg-[#080808] px-5 sm:px-8 lg:px-12 py-5">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h1 className="text-white text-2xl sm:text-3xl font-bold">
+              Featured <span className="text-[#D4AF62]">Products</span>
+            </h1>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-y-6">
+          {product.map((item) => (
+            <ProductCard key={item._id} item={item} />
+          ))}
+        </div>
+      </section>
     </>
   );
 };

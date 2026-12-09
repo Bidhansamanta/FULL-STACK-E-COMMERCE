@@ -6,11 +6,7 @@ import {
   getProductById,
   updateProduct,
 } from "../controller/product.controller.js";
-import {
-  adminCheckRole,
-  checkRole,
-  verifyJWT,
-} from "../middleware/verifyJWT.js";
+import { checkRole, verifyJWT } from "../middleware/verifyJWT.js";
 import { upload } from "../middleware/multer.middleware.js";
 import { productValidator } from "../validator/index.js";
 
@@ -20,7 +16,7 @@ router
   .route("/create-product")
   .post(
     verifyJWT,
-    adminCheckRole,
+    checkRole,
     upload.single("image"),
     productValidator(),
     createProduct,

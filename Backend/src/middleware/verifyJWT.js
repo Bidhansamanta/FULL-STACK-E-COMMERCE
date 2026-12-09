@@ -39,7 +39,7 @@ const checkRole = async (req, res, next) => {
   try {
     const { user } = req;
 
-    if (user.role === "superAdmin") {
+    if (user.role === "superAdmin" || "admin") {
       next();
     } else {
       return res.status(400).json({ msg: "Unauthorized User" });
@@ -49,18 +49,4 @@ const checkRole = async (req, res, next) => {
   }
 };
 
-const adminCheckRole = async (req, res, next) => {
-  try {
-    const { user } = req;
-
-    if (user.role === "admin") {
-      next();
-    } else {
-      return res.status(400).json({ msg: "Unauthorized User" });
-    }
-  } catch (error) {
-    console.log(`Error while creating admin ${error.message}`);
-  }
-};
-
-export { verifyJWT, checkRole, adminCheckRole };
+export { verifyJWT, checkRole };

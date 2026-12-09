@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
@@ -34,13 +33,10 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#080808] border-b border-[#D4AF62]/20 shadow-lg">
-
       {/* Main Navbar */}
       <nav className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-5">
-
         {/* Logo & Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-
           {/* Hamburger */}
           <button
             onClick={() => {
@@ -78,11 +74,7 @@ const Header = () => {
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navLinks.map((link) => (
-            <NavLink
-              key={link.name}
-              to={link.path}
-              className={activeStyle}
-            >
+            <NavLink key={link.name} to={link.path} className={activeStyle}>
               <span className="text-xs xl:text-sm font-medium uppercase tracking-wide">
                 {link.name}
               </span>
@@ -92,7 +84,6 @@ const Header = () => {
 
         {/* Right Side Icons */}
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-3 xl:gap-5 shrink-0">
-
           {/* Desktop Search */}
           <div className="hidden md:flex items-center gap-2 bg-[#1B1B1B] border border-white/10 rounded-full px-3 lg:px-4 py-2.5 w-40 lg:w-48 xl:w-64 focus-within:border-[#D4AF62] transition">
             <Search size={19} className="text-gray-400 shrink-0" />
@@ -157,16 +148,11 @@ const Header = () => {
             className="text-white hover:text-[#D4AF62] transition shrink-0"
             aria-label="Profile"
           >
-            <UserRound
-              size={21}
-              strokeWidth={1.7}
-              className="sm:w-6 sm:h-6"
-            />
+            <UserRound size={21} strokeWidth={1.7} className="sm:w-6 sm:h-6" />
           </NavLink>
 
           {/* Desktop Login & Signup */}
           <div className="hidden lg:flex items-center gap-2 xl:gap-3">
-
             <NavLink
               to="/login"
               className="px-3 xl:px-4 py-2 text-sm font-medium text-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-[#D4AF62] hover:text-black transition-all duration-300"
@@ -180,7 +166,6 @@ const Header = () => {
             >
               Sign Up
             </NavLink>
-
           </div>
         </div>
       </nav>
@@ -213,7 +198,6 @@ const Header = () => {
         }`}
       >
         <div className="bg-[#101010] px-6 py-5 space-y-5">
-
           {/* Mobile Links */}
           {navLinks.map((link) => (
             <NavLink
@@ -239,14 +223,11 @@ const Header = () => {
             className="flex items-center gap-3 text-gray-300 hover:text-[#D4AF62] pt-3 border-t border-white/10"
           >
             <UserRound size={20} />
-            <span className="text-sm uppercase tracking-wider">
-              My Account
-            </span>
+            <span className="text-sm uppercase tracking-wider">My Account</span>
           </NavLink>
 
           {/* Mobile Login & Signup */}
           <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-
             <NavLink
               to="/login"
               onClick={() => setIsMenuOpen(false)}
@@ -262,7 +243,6 @@ const Header = () => {
             >
               Sign Up
             </NavLink>
-
           </div>
         </div>
       </div>

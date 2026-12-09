@@ -1,4 +1,3 @@
-
 import {
   Smartphone,
   Shirt,
@@ -7,6 +6,8 @@ import {
   Sparkles,
   Dumbbell,
   ArrowRight,
+  Footprints,
+  ToyBrick,
 } from "lucide-react";
 
 const categories = [
@@ -64,6 +65,42 @@ const categories = [
       "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800",
     icon: Dumbbell,
   },
+  {
+    id: 7,
+    name: "Smartphones",
+    description: "Explore the latest smartphones",
+    products: "100+ Products",
+    image:
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=800",
+    icon: Smartphone,
+  },
+  {
+    id: 8,
+    name: "Footwear",
+    description: "Stylish shoes, sneakers & comfortable footwear",
+    products: "150+ Products",
+    image:
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800",
+    icon: Footprints,
+  },
+  {
+    id: 9,
+    name: "Toys",
+    description: "Fun, creativity & imagination",
+    products: "90+ Products",
+    image:
+      "https://images.unsplash.com/photo-1558060370-d644479cb6f7?q=80&w=800",
+    icon: ToyBrick,
+  },
+  {
+    id: 10,
+    name: "Home & Decor",
+    description: "Beautiful home accessories & handmade decorations",
+    products: "120+ Products",
+    image:
+      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=800",
+    icon: Armchair,
+  },
 ];
 
 const CategoryCard = () => {
@@ -73,9 +110,7 @@ const CategoryCard = () => {
         flex gap-3 overflow-x-auto pb-4
         snap-x snap-mandatory
         scrollbar-hide
-        md:grid md:grid-cols-3
-        md:gap-4 md:overflow-visible
-        md:pb-0
+        sm:gap-4
       "
     >
       {categories.map((category) => {
@@ -87,18 +122,22 @@ const CategoryCard = () => {
             className="
               group relative flex-none
               w-[75%] sm:w-[45%]
-              md:w-auto
-              h-[240px] sm:h-[300px] lg:h-[380px]
+              md:w-[32%] lg:w-[24%] xl:w-[22%]
+              h-[240px] sm:h-[300px] lg:h-[340px]
               overflow-hidden rounded-sm
               border border-white/10
-              snap-start cursor-default
+              snap-start cursor-pointer
             "
           >
             <img
               src={category.image}
               alt={category.name}
               loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              className="
+                w-full h-full object-cover
+                transition-transform duration-700
+                group-hover:scale-110
+              "
             />
 
             {/* Overlay */}

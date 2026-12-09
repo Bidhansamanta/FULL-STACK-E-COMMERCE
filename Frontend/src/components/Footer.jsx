@@ -212,14 +212,14 @@ const Footer = () => {
                   href="mailto:support@shopnexa.com"
                   className="text-sm text-gray-400 hover:text-[#D4AF62] transition break-all"
                 >
-                  support@shopnexa.com
+                  support@shopora.com
                 </a>
               </div>
 
               <div className="flex items-center gap-3">
                 <Phone size={20} className="text-[#D4AF62] shrink-0" />
 
-                <p className="text-sm text-gray-400">+91 XXXXX XXXXX</p>
+                <p className="text-sm text-gray-400">+91 95641 54851</p>
               </div>
             </div>
           </div>
@@ -231,7 +231,7 @@ const Footer = () => {
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-5">
             <p className="text-xs sm:text-sm text-gray-500 text-center">
-              © {new Date().getFullYear()} ShopNexa. All Rights Reserved.
+              © {new Date().getFullYear()} ShopORA. All Rights Reserved.
             </p>
 
             {/* Payment Methods */}

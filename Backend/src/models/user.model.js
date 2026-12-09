@@ -1,4 +1,3 @@
-
 import { model, Schema } from "mongoose";
 import crypto from "crypto";
 
@@ -24,12 +23,10 @@ const userSchema = new Schema(
       type: String,
       required: [true, "Password is required"],
       minlength: 6,
-      select: false,
     },
 
     refreshToken: {
       type: String,
-      select: false,
     },
 
     role: {
@@ -40,17 +37,15 @@ const userSchema = new Schema(
 
     forgotPassword: {
       type: String,
-      select: false,
     },
 
     forgotPasswordTokenExpiry: {
       type: Date,
-      select: false,
     },
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 // Generate Temporary Token
