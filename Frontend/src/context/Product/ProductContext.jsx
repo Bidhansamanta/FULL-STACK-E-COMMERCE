@@ -1,4 +1,5 @@
 import { createContext, useEffect, useState } from "react";
+import axios from "axios";
 
 export const ProductContext = createContext();
 
@@ -6,20 +7,22 @@ const URL = "http://localhost:8000/api/v1/product/all-products";
 
 export function ProductContextProvider({ children }) {
   const [product, setProduct] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   async function getApiData() {
     try {
-      const res = await fetch(URL);
+      setLoading(true);
+      setError(null);
 
-      if (!res.ok) {
-        throw new Error("Failed to fetch products");
-      }
+      const res = await axios.get(URL);
 
-      const data = await res.json();
-
-      setProduct(data.data);
+      setProduct(res.data.data);
     } catch (error) {
-      console.log(`Error while fetching Product: ${error.message}`);
+      setError(error.response?.data?.message || error.message);
+      console.log("Error fetching products:", error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -28,7 +31,7 @@ export function ProductContextProvider({ children }) {
   }, []);
 
   return (
-    <ProductContext.Provider value={product}>
+    <ProductContext.Provider value={{ product, loading, error }}>
       {children}
     </ProductContext.Provider>
   );

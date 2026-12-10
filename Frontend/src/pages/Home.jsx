@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 const Home = () => {
-  const product = useContext(ProductContext);
+  const { product, loading, error } = useContext(ProductContext);
 
   return (
     <>
@@ -36,20 +36,37 @@ const Home = () => {
         <CategoryCard />
       </section>
       {/* Featured Products */}
+
+      {/* Featured Products */}
       <section className="bg-[#080808] px-5 sm:px-8 lg:px-12 py-5">
         <div className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-white text-2xl sm:text-3xl font-bold">
-              Featured <span className="text-[#D4AF62]">Products</span>
-            </h1>
-          </div>
+          <h1 className="text-white text-2xl sm:text-3xl font-bold">
+            Featured <span className="text-[#D4AF62]">Products</span>
+          </h1>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-y-6">
-          {product.map((item) => (
-            <ProductCard key={item._id} item={item} />
+        {/* Loading */}
+        {loading && (
+          <p className="text-white text-center py-10">Loading products...</p>
+        )}
+
+        {/* Error */}
+        {error && <p className="text-red-500 text-center py-10">{error}</p>}
+
+        {/* Products */}
+        {!loading &&
+          !error &&
+          (product.length > 0 ? (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-6">
+              {product.map((item) => (
+                <ProductCard key={item._id} item={item} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-gray-400 text-center py-10">
+              No products available.
+            </p>
           ))}
-        </div>
       </section>
     </>
   );
