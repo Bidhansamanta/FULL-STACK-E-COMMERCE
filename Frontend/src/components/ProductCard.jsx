@@ -1,17 +1,39 @@
+import { NavLink } from "react-router-dom";
 import { Heart, ShoppingBag, Star, Package } from "lucide-react";
 
 const ProductCard = ({ item }) => {
-  const { title, image, description, category, price, stock, rating } = item;
+  const { _id, title, image, description, category, price, stock, rating } =
+    item;
+
+  // Wishlist Handler
+  const handleWishlist = (e) => {
+    e.stopPropagation();
+
+    console.log("Wishlist Product:", _id);
+  };
+
+  // Add to Cart Handler
+  const handleAddToCart = (e) => {
+    e.stopPropagation();
+
+    console.log("Add to Cart Product:", _id);
+  };
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D4AF62]/20 bg-[#111111] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF62]/60 hover:shadow-xl hover:shadow-[#D4AF62]/10">
       {/* Product Image */}
       <div className="relative flex h-32 shrink-0 items-center justify-center overflow-hidden bg-[#181818] p-3 sm:h-40 lg:h-44">
-        <img
-          src={image}
-          alt={title}
-          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
-        />
+        {/* Product Details Link */}
+        <NavLink
+          to={`/productdetails/${_id}`}
+          className="flex h-full w-full items-center justify-center"
+        >
+          <img
+            src={image}
+            alt={title}
+            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
+          />
+        </NavLink>
 
         {/* Category */}
         <span className="absolute left-2 top-2 max-w-[65%] truncate rounded-full bg-[#D4AF62] px-2 py-1 text-[10px] font-semibold capitalize text-black sm:text-xs">
@@ -21,6 +43,7 @@ const ProductCard = ({ item }) => {
         {/* Wishlist */}
         <button
           type="button"
+          onClick={handleWishlist}
           aria-label="Add to wishlist"
           className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AF62]/30 bg-[#080808] text-[#D4AF62] transition hover:bg-[#D4AF62] hover:text-black"
         >
@@ -30,10 +53,12 @@ const ProductCard = ({ item }) => {
 
       {/* Product Details */}
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        {/* Title */}
-        <h3 className="mb-1 line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#D4AF62] sm:text-base">
-          {title}
-        </h3>
+        {/* Product Title */}
+        <NavLink to={`/productdetails/${_id}`}>
+          <h3 className="mb-1 line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#D4AF62] sm:text-base">
+            {title}
+          </h3>
+        </NavLink>
 
         {/* Description */}
         <p className="mb-2 line-clamp-2 min-h-8 text-[11px] leading-4 text-gray-400 sm:text-xs sm:leading-5">
@@ -41,7 +66,7 @@ const ProductCard = ({ item }) => {
         </p>
 
         {/* Rating */}
-        <div className=" flex min-h-2 items-center gap-1">
+        <div className="flex min-h-2 items-center gap-1">
           {rating && (
             <>
               <Star size={13} className="fill-[#D4AF62] text-[#D4AF62]" />
@@ -71,6 +96,7 @@ const ProductCard = ({ item }) => {
         {/* Add to Cart */}
         <button
           type="button"
+          onClick={handleAddToCart}
           disabled={stock <= 0}
           className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF62] bg-[#D4AF62] px-2 py-2.5 text-xs font-semibold text-black transition duration-300 hover:bg-transparent hover:text-[#D4AF62] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:py-3 sm:text-sm"
         >

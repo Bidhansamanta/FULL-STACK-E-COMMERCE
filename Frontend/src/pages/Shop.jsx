@@ -6,7 +6,7 @@ import ProductCard from "../components/ProductCard";
 import ProductSearch from "../components/ProductSearch";
 
 const Shop = () => {
-  const product = useContext(ProductContext) || [];
+  const {product} = useContext(ProductContext) || [];
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
