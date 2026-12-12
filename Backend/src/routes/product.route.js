@@ -15,9 +15,9 @@ const router = Router();
 router
   .route("/create-product")
   .post(
+    upload.single("image"),
     verifyJWT,
     checkRole,
-    upload.single("image"),
     productValidator(),
     createProduct,
   );

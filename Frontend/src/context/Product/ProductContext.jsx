@@ -31,7 +31,7 @@ export function ProductContextProvider({ children }) {
   }, []);
 
   return (
-    <ProductContext.Provider value={{ product, loading, error }}>
+    <ProductContext.Provider value={{ product, setProduct, loading, error }}>
       {children}
     </ProductContext.Provider>
   );

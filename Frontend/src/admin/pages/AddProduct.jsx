@@ -1,6 +1,13 @@
-import { PackagePlus, Upload, ImagePlus, ArrowLeft } from "lucide-react";
+import {
+  PackagePlus,
+  Upload,
+  ImagePlus,
+  ArrowLeft,
+  LoaderCircle,
+} from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import axios from "axios";
 
 const AddProduct = () => {
   const [productInfo, setProductInfo] = useState({
@@ -11,6 +18,69 @@ const AddProduct = () => {
     stock: "",
     image: null,
   });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const API_URL = "http://localhost:8000/api/v1/product/create-product";
+
+  const handlesubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setLoading(true);
+      setError("");
+
+      const formData = new FormData();
+
+      formData.append("title", productInfo.title);
+      formData.append("description", productInfo.description);
+      formData.append("price", productInfo.price);
+      formData.append("category", productInfo.category);
+      formData.append("stock", productInfo.stock);
+      formData.append("image", productInfo.image);
+
+      console.log("Submit product", productInfo);
+
+      const res = await axios.post(API_URL, formData, {
+        withCredentials: true,
+      });
+
+      console.log("Api Response", res.data);
+
+      setProductInfo({
+        title: "",
+        description: "",
+        category: "",
+        price: "",
+        stock: "",
+        image: null,
+      });
+    } catch (error) {
+      console.log(`Error while creating product ${error.message}`);
+
+      setError(
+        error.response?.data?.message ||
+          error.response?.data?.msg ||
+          error.message,
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleClick = () => {
+    setProductInfo({
+      title: "",
+      description: "",
+      price: "",
+      category: "",
+      stock: "",
+      image: null,
+    });
+
+    setError("");
+  };
 
   return (
     <div className="min-h-screen bg-[#080808] text-white p-4 pt-8 sm:p-6 sm:pt-8 lg:p-8 lg:pt-8">
@@ -60,12 +130,20 @@ const AddProduct = () => {
             </div>
           </div>
 
-          <form className="space-y-7">
+          <form className="space-y-7" onSubmit={handlesubmit}>
+            {/* Error Message */}
+            {error && (
+              <p className="text-red-500 text-sm bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
+                {error}
+              </p>
+            )}
+
             {/* Product Name */}
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2.5">
                 Product Name
               </label>
+
               <input
                 type="text"
                 name="title"
@@ -84,6 +162,7 @@ const AddProduct = () => {
               <label className="block text-sm font-medium text-gray-300 mb-2.5">
                 Product Description
               </label>
+
               <textarea
                 rows="5"
                 required
@@ -105,12 +184,16 @@ const AddProduct = () => {
                 <label className="block text-sm font-medium text-gray-300 mb-2.5">
                   Category
                 </label>
+
                 <select
                   className="w-full bg-[#171717] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-gray-400 outline-none focus:border-[#D4AF62]/70 focus:ring-2 focus:ring-[#D4AF62]/10 transition-all duration-300"
                   required
                   value={productInfo.category}
                   onChange={(e) =>
-                    setProductInfo({ ...productInfo, category: e.target.value })
+                    setProductInfo({
+                      ...productInfo,
+                      category: e.target.value,
+                    })
                   }
                 >
                   <option value="">Select Category</option>
@@ -118,6 +201,8 @@ const AddProduct = () => {
                   <option>Fashion</option>
                   <option>Home & Decor</option>
                   <option>Beauty</option>
+                  <option>Sports</option>
+                  <option>Bags</option>
                   <option>Accessories</option>
                 </select>
               </div>
@@ -129,13 +214,17 @@ const AddProduct = () => {
                 <label className="block text-sm font-medium text-gray-300 mb-2.5">
                   Product Price (₹)
                 </label>
+
                 <input
                   type="number"
                   name="price"
                   required
                   value={productInfo.price}
                   onChange={(e) =>
-                    setProductInfo({ ...productInfo, price: e.target.value })
+                    setProductInfo({
+                      ...productInfo,
+                      price: e.target.value,
+                    })
                   }
                   placeholder="0.00"
                   className="w-full bg-[#171717] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-gray-600 outline-none focus:border-[#D4AF62]/70 focus:ring-2 focus:ring-[#D4AF62]/10 transition-all duration-300"
@@ -146,13 +235,17 @@ const AddProduct = () => {
                 <label className="block text-sm font-medium text-gray-300 mb-2.5">
                   Stock Quantity
                 </label>
+
                 <input
                   type="number"
                   name="stock"
                   required
                   value={productInfo.stock}
                   onChange={(e) =>
-                    setProductInfo({ ...productInfo, stock: e.target.value })
+                    setProductInfo({
+                      ...productInfo,
+                      stock: e.target.value,
+                    })
                   }
                   placeholder="Enter quantity"
                   className="w-full bg-[#171717] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder:text-gray-600 outline-none focus:border-[#D4AF62]/70 focus:ring-2 focus:ring-[#D4AF62]/10 transition-all duration-300"
@@ -167,21 +260,36 @@ const AddProduct = () => {
               </label>
 
               <div className="border-2 border-dashed border-white/10 bg-[#171717]/60 rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center text-center hover:border-[#D4AF62]/50 hover:bg-[#D4AF62]/[0.03] transition-all duration-300 cursor-pointer">
-                <div className="w-16 h-16 rounded-2xl bg-[#D4AF62]/10 border border-[#D4AF62]/20 flex items-center justify-center mb-5">
-                  <ImagePlus size={30} className="text-[#D4AF62]" />
-                </div>
+                {productInfo.image ? (
+                  <div className="mb-5">
+                    <img
+                      src={URL.createObjectURL(productInfo.image)}
+                      alt="Product Preview"
+                      className="w-48 h-48 object-cover rounded-2xl border border-[#D4AF62]/30 shadow-lg"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <div className="w-16 h-16 rounded-2xl bg-[#D4AF62]/10 border border-[#D4AF62]/20 flex items-center justify-center mb-5">
+                      <ImagePlus size={30} className="text-[#D4AF62]" />
+                    </div>
 
-                <p className="text-base font-semibold text-gray-200">
-                  Upload Product Image
-                </p>
+                    <p className="text-base font-semibold text-gray-200">
+                      Upload Product Image
+                    </p>
+                  </>
+                )}
 
                 <p className="text-xs text-gray-500 mt-2">
-                  PNG, JPG or WEBP (Max. 5MB)
+                  {productInfo.image
+                    ? productInfo.image.name
+                    : "PNG, JPG or WEBP (Max. 5MB)"}
                 </p>
 
                 <label className="mt-6 inline-flex items-center gap-2 bg-[#D4AF62] text-black px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#c29b4e] hover:shadow-lg hover:shadow-[#D4AF62]/10 transition-all duration-300">
                   <Upload size={17} />
-                  Choose Image
+                  {productInfo.image ? "Change Image" : "Choose Image"}
+
                   <input
                     type="file"
                     accept="image/*"
@@ -201,6 +309,7 @@ const AddProduct = () => {
             <div className="flex flex-col sm:flex-row justify-end gap-3 pt-6 border-t border-white/10">
               <button
                 type="reset"
+                onClick={handleClick}
                 className="px-7 py-3.5 rounded-xl border border-white/10 bg-[#171717] text-gray-300 text-sm font-medium hover:bg-white/5 hover:border-white/20 transition-all duration-300"
               >
                 Reset
@@ -208,10 +317,20 @@ const AddProduct = () => {
 
               <button
                 type="submit"
-                className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#D4AF62] text-black text-sm font-bold hover:bg-[#c29b4e] hover:shadow-lg hover:shadow-[#D4AF62]/10 transition-all duration-300"
+                disabled={loading}
+                className="flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#D4AF62] text-black text-sm font-bold hover:bg-[#c29b4e] hover:shadow-lg hover:shadow-[#D4AF62]/10 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <PackagePlus size={18} />
-                Add Product
+                {loading ? (
+                  <>
+                    <LoaderCircle size={18} className="animate-spin" />
+                    Creating Product...
+                  </>
+                ) : (
+                  <>
+                    <PackagePlus size={18} />
+                    Add Product
+                  </>
+                )}
               </button>
             </div>
           </form>
