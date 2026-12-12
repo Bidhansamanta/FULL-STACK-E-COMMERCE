@@ -39,7 +39,7 @@ const checkRole = async (req, res, next) => {
   try {
     const { user } = req;
 
-    if (user.role === "superAdmin" || "admin") {
+    if (user.role === "admin") {
       next();
     } else {
       return res.status(400).json({ msg: "Unauthorized User" });

@@ -31,7 +31,7 @@ const userSchema = new Schema(
 
     role: {
       type: String,
-      enum: ["superAdmin", "admin", "user"],
+      enum: ["admin", "user"],
       default: "user",
     },
 
