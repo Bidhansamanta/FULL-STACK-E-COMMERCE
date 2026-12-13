@@ -73,6 +73,8 @@ const loginUser = asyncHandler(async (req, res) => {
     throw new ApiError(401, "Password is Incorrect");
   }
 
+  userInfo.isActive = true;
+
   // 4. Generate refresh token
   const refreshToken = jwt.sign({ id: userInfo._id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_SECRET_IN,
@@ -112,7 +114,7 @@ const loginUser = asyncHandler(async (req, res) => {
 const logoutUser = asyncHandler(async (req, res) => {
   await User.findByIdAndUpdate(
     req.user_id,
-    { $set: { refreshToken: undefined } },
+    { $set: { refreshToken: undefined, isActive: false } },
     { runValidators: "after" },
   );
 

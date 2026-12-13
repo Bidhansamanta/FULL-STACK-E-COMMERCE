@@ -35,6 +35,11 @@ const userSchema = new Schema(
       default: "user",
     },
 
+    isActive: {
+      type: Boolean,
+      default: false,
+    },
+
     forgotPassword: {
       type: String,
     },

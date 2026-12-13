@@ -1,24 +1,14 @@
 import { useContext, useState } from "react";
 import { ProductContext } from "../../context/Product/ProductContext";
-import {
-  Package,
-  Plus,
-  Search,
-  SlidersHorizontal,
-  Pencil,
-  Trash2,
-  X,
-  Save,
-} from "lucide-react";
+import { Package, Plus, Pencil, Trash2, X, Save } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import axios from "axios";
 import OverviewCard from "../components/Overview";
 import HeaderText from "../components/HeaderText";
-import TableHeader from "../components/TableHeader";
 import TableHead from "../components/TableHead";
+import SearchInput from "../components/SearchInput";
 
 const DELETE_URL = "http://localhost:8000/api/v1/product/delete-product";
-
 const UPDATE_URL = "http://localhost:8000/api/v1/product/update-product";
 
 const Products = () => {
@@ -39,10 +29,16 @@ const Products = () => {
   // Stock Calculation
   const inStock = product.filter((item) => Number(item.stock) > 0).length;
 
+  // OutOfStock Calculation
   const outOfStock = product.filter((item) => Number(item.stock) === 0).length;
 
   // Delete Product
   const handleDeleteButton = async (productId) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this Product?",
+    );
+
+    if (!confirmDelete) return;
     try {
       const res = await axios.delete(`${DELETE_URL}/${productId}`, {
         withCredentials: true,
@@ -110,6 +106,16 @@ const Products = () => {
     }
   };
 
+  // Search Products
+  const filterProduct = product.filter((item) => {
+    const search = searchTerm.toLowerCase();
+    return (
+      item.title?.toLowerCase().includes(search) ||
+      item.sku?.toLowerCase().includes(search) ||
+      item.category?.toLowerCase().includes(search)
+    );
+  });
+
   const productHeadColumns = [
     { key: "product", label: "Product" },
     { key: "category", label: "Category" },
@@ -122,6 +128,7 @@ const Products = () => {
       className: "text-center",
     },
   ];
+
   return (
     <div className="min-h-screen bg-[#080808] text-white p-5 sm:p-7 lg:p-9">
       {/* Page Header */}
@@ -173,14 +180,20 @@ const Products = () => {
       {/* Product Listing */}
       <div className="bg-[#111111] border border-white/10 rounded-2xl overflow-hidden">
         {/* Table Header */}
-        <TableHeader
-          title="All Products"
-          description="View and manage your product inventory."
-          searchPlaceholder="Search products..."
-          searchValue={searchTerm}
-          onSearchChange={setSearchTerm}
-          onFilterClick={() => console.log("Filter clicked")}
-        />
+        <div className="p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div>
+            <h2 className="text-lg font-semibold text-white">All Products</h2>
+
+            <p className="text-sm text-gray-500 mt-1">
+              Showing all premium products available in our store.
+            </p>
+          </div>
+
+          {/* Search Input */}
+          <div className="w-full sm:w-80">
+            <SearchInput search={searchTerm} setSearch={setSearchTerm} />
+          </div>
+        </div>
 
         {/* Table */}
         <div className="overflow-x-auto">
@@ -188,7 +201,7 @@ const Products = () => {
             <TableHead columns={productHeadColumns} />
 
             <tbody className="divide-y divide-white/5">
-              {product.map((item) => (
+              {filterProduct.map((item) => (
                 <tr className="hover:bg-white/[0.02] transition" key={item._id}>
                   <td className="px-6 py-5">
                     <div className="flex items-center gap-3">
@@ -218,7 +231,7 @@ const Products = () => {
                     ₹{item.price}
                   </td>
 
-                  <td className="px-6 py-5 text-sm text-gray-300">
+                  <td className="px-6 py-5 text-sm text-orange-200">
                     {item.stock}
                   </td>
 
@@ -256,7 +269,7 @@ const Products = () => {
                 </tr>
               ))}
 
-              {product.length === 0 && (
+              {filterProduct.length === 0 && (
                 <tr>
                   <td
                     colSpan="6"
@@ -273,7 +286,7 @@ const Products = () => {
         {/* Footer */}
         <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between">
           <p className="text-xs text-gray-500">
-            Showing {product.length} products
+            Showing {filterProduct.length} products
           </p>
 
           <p className="text-xs text-[#D4AF62]">ShopORA Admin</p>
