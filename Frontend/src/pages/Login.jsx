@@ -47,9 +47,15 @@ const Login = () => {
         password: "",
       });
 
+      const loggedInUser = res.data.data.userInfo;
+
       // Redirect after successful login
       setTimeout(() => {
-        navigate("/");
+        if (loggedInUser.role  === "admin") {
+          navigate("/admin");
+        } else {
+          navigate("/");
+        }
       }, 1000);
     } catch (error) {
       console.log("Login Error:", error);
