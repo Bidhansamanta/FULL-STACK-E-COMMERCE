@@ -69,7 +69,7 @@ const orderSchema = new Schema(
       },
       paidAt: {
         type: Date,
-        required: true,
+        // required: true,
       },
       itemPrice: {
         type: Number,

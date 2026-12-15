@@ -12,6 +12,10 @@ import userRouter from "./routes/auth.route.js";
 // Product Router
 import productRouter from "./routes/product.route.js";
 
+// Order Router
+import orderRouter from "./routes/order.route.js";
+
+
 dotenv.config({
   path: "./.env",
 });
@@ -37,14 +41,18 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-// Data Base Call
-connectDB();
 
 // Auth User Route
 app.use("/api/v1/user", userRouter);
 
 // Product Route
 app.use("/api/v1/product", productRouter);
+
+// Order Route
+app.use("/api/v1/order", orderRouter);
+
+// Data Base Call
+connectDB();
 
 app.listen(PORT, () => {
   console.log(`Server running PORT Number is ${PORT}`);

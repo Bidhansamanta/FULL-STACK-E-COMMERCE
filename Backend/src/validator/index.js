@@ -1,5 +1,6 @@
 import { body } from "express-validator";
 
+// Registration Validator
 const userRegistrationValidator = () => {
   return [
     body("email")
@@ -27,6 +28,8 @@ const userRegistrationValidator = () => {
   ];
 };
 
+
+// Login Validator
 const loginUserValidator = () => {
   return [
     body("email")
@@ -46,6 +49,8 @@ const loginUserValidator = () => {
   ];
 };
 
+
+// Update Password Validator
 const updatePasswordValidator = () => {
   return [
     body("oldPassword")
@@ -75,6 +80,8 @@ const updatePasswordValidator = () => {
   ];
 };
 
+
+// Product Validator
 const productValidator = () => {
   return [
     body("productName")
@@ -102,6 +109,8 @@ const productValidator = () => {
   ];
 };
 
+
+// Order Validator
 const orderValidator = () => {
   return [
     body("shippingInfo")

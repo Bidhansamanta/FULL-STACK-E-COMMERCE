@@ -1,5 +1,7 @@
 import bcrypt from "bcryptjs";
 
+
+// Hash Password
 async function hashPassword(password) {
   try {
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -10,6 +12,7 @@ async function hashPassword(password) {
   }
 }
 
+// Compare Password
 async function comparePassword(userPassword, dataBasePassword) {
   try {
     const isPasswordCorrect = await bcrypt.compare(

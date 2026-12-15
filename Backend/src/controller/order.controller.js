@@ -3,10 +3,11 @@ import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHanlder.js";
 
+// Create Order
 const createNewOrder = asyncHandler(async (req, res, next) => {
   const {
     shippingInfo,
-    orderItems,
+    orderItem,
     paymentInfo,
     itemPrice,
     taxPrice,
@@ -15,7 +16,7 @@ const createNewOrder = asyncHandler(async (req, res, next) => {
 
   const newOrder = await Order.create({
     shippingInfo,
-    orderItems,
+    orderItem,
     paymentInfo,
     itemPrice,
     taxPrice,
@@ -32,7 +33,6 @@ const createNewOrder = asyncHandler(async (req, res, next) => {
       ),
     );
   }
-  console.log(`Order Details ${newOrder}`);
 
   return res
     .status(201)
