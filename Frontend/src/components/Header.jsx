@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useContext, useState } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
 
 import {
   Menu,
@@ -11,9 +11,42 @@ import {
   ShoppingBag,
 } from "lucide-react";
 
+import { ProductContext } from "../context/Product/ProductContext";
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("");
+
+  const { product = [] } = useContext(ProductContext);
+
+  const navigate = useNavigate();
+
+  // Search Products
+  const filterProduct = product.filter((item) => {
+    return (
+      item.title?.toLowerCase().includes(title.toLowerCase()) ||
+      item.description?.toLowerCase().includes(description.toLowerCase()) ||
+      item.category?.toLowerCase().includes(category.toLowerCase())
+    );
+  });
+
+  const handleSearchChange = (e) => {
+    const value = e.target.value;
+
+    setTitle(value);
+    setDescription(value);
+    setCategory(value);
+  };
+
+  const handleProductClick = (item) => {
+    setTitle("");
+    setIsSearchOpen(false);
+    navigate(`/productdetails/${item._id}`);
+  };
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -31,13 +64,47 @@ const Header = () => {
         : "text-gray-300 hover:text-[#D4AF62]"
     }`;
 
+  // Search Results
+  const SearchResults = () => {
+    if (!title.trim()) return null;
+
+    return (
+      <div className="absolute top-full left-0 mt-2 w-full max-h-80 overflow-y-auto bg-[#111111] border border-[#D4AF62]/20 rounded-xl shadow-2xl z-[100]">
+        {filterProduct.length > 0 ? (
+          filterProduct.map((item) => (
+            <div
+              key={item._id}
+              onClick={() => handleProductClick(item)}
+              className="flex items-center gap-3 p-3 cursor-pointer hover:bg-white/5 border-b border-white/5 last:border-none"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-12 h-12 object-cover rounded-md"
+              />
+
+              <div className="min-w-0">
+                <h3 className="text-sm text-white truncate">{item.title}</h3>
+
+                <p className="text-sm text-[#D4AF62]">₹{item.price}</p>
+              </div>
+            </div>
+          ))
+        ) : (
+          <p className="p-4 text-sm text-gray-400 text-center">
+            No products found
+          </p>
+        )}
+      </div>
+    );
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full bg-[#080808] border-b border-[#D4AF62]/20 shadow-lg">
       {/* Main Navbar */}
       <nav className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-5">
         {/* Logo & Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-          {/* Hamburger */}
           <button
             onClick={() => {
               setIsMenuOpen(!isMenuOpen);
@@ -50,7 +117,6 @@ const Header = () => {
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
-          {/* Logo */}
           <NavLink
             to="/"
             className="flex items-center gap-1.5 sm:gap-2 shrink-0"
@@ -85,14 +151,18 @@ const Header = () => {
         {/* Right Side Icons */}
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-3 xl:gap-5 shrink-0">
           {/* Desktop Search */}
-          <div className="hidden md:flex items-center gap-2 bg-[#1B1B1B] border border-white/10 rounded-full px-3 lg:px-4 py-2.5 w-40 lg:w-48 xl:w-64 focus-within:border-[#D4AF62] transition">
+          <div className="relative hidden md:flex items-center gap-2 bg-[#1B1B1B] border border-white/10 rounded-full px-3 lg:px-4 py-2.5 w-40 lg:w-48 xl:w-64 focus-within:border-[#D4AF62] transition">
             <Search size={19} className="text-gray-400 shrink-0" />
 
             <input
               type="text"
               placeholder="Search products..."
+              value={title}
+              onChange={handleSearchChange}
               className="w-full min-w-0 bg-transparent outline-none text-sm text-white placeholder:text-gray-500"
             />
+
+            <SearchResults />
           </div>
 
           {/* Mobile Search Icon */}
@@ -172,20 +242,24 @@ const Header = () => {
 
       {/* Mobile Search Input */}
       <div
-        className={`md:hidden absolute top-full left-0 w-full px-4 bg-[#080808] overflow-hidden transition-all duration-300 ease-in-out ${
+        className={`md:hidden absolute top-full left-0 w-full px-4 bg-[#080808] overflow-visible transition-all duration-300 ease-in-out ${
           isSearchOpen
             ? "max-h-24 py-4 opacity-100 border-b border-[#D4AF62]/20"
-            : "max-h-0 py-0 opacity-0"
+            : "max-h-0 py-0 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex items-center gap-3 bg-[#1B1B1B] border border-white/10 rounded-lg px-4 py-3 focus-within:border-[#D4AF62] transition">
+        <div className="relative flex items-center gap-3 bg-[#1B1B1B] border border-white/10 rounded-lg px-4 py-3 focus-within:border-[#D4AF62] transition">
           <Search size={19} className="text-gray-400 shrink-0" />
 
           <input
             type="text"
             placeholder="Search products..."
+            value={title}
+            onChange={handleSearchChange}
             className="w-full bg-transparent outline-none text-sm text-white placeholder:text-gray-500"
           />
+
+          <SearchResults />
         </div>
       </div>
 
@@ -198,7 +272,6 @@ const Header = () => {
         }`}
       >
         <div className="bg-[#101010] px-6 py-5 space-y-5">
-          {/* Mobile Links */}
           {navLinks.map((link) => (
             <NavLink
               key={link.name}

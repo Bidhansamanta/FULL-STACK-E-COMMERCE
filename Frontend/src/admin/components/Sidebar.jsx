@@ -1,5 +1,5 @@
-
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import axios from "axios";
 import {
   LayoutDashboard,
   Package,
@@ -21,9 +21,24 @@ const Sidebar = () => {
     { name: "Inventory", path: "/admin/inventory", icon: Warehouse },
   ];
 
+  const navigate = useNavigate();
+
+  const onClickHandler = async () => {
+    try {
+      const URL = "http://localhost:8000/api/v1/user/logout-user";
+
+      await axios.get(URL, {
+        withCredentials: true,
+      });
+      alert("Logout Successfully");
+      navigate("/");
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+    }
+  };
+
   return (
     <aside className="fixed top-0 left-0 z-40 w-64 h-screen bg-[#0D0D0D] border-r border-white/10 flex flex-col overflow-hidden">
-
       {/* Logo */}
       <div className="h-20 shrink-0 flex items-center gap-3 px-6 border-b border-white/10">
         <ShoppingBag size={27} className="text-[#D4AF62]" />
@@ -41,12 +56,8 @@ const Sidebar = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-semibold text-sm">
-              Admin Panel
-            </h3>
-            <p className="text-gray-500 text-xs">
-              Administrator
-            </p>
+            <h3 className="text-white font-semibold text-sm">Admin Panel</h3>
+            <p className="text-gray-500 text-xs">Administrator</p>
           </div>
         </div>
       </div>
@@ -87,6 +98,7 @@ const Sidebar = () => {
         <button
           type="button"
           className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition-all duration-300"
+          onClick={onClickHandler}
         >
           <LogOut size={19} />
           Logout
@@ -96,7 +108,6 @@ const Sidebar = () => {
           © 2026 ShopORA Admin
         </p>
       </div>
-
     </aside>
   );
 };

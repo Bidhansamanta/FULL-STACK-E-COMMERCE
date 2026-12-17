@@ -15,7 +15,9 @@ export function ProductContextProvider({ children }) {
       setLoading(true);
       setError(null);
 
-      const res = await axios.get(URL);
+      const res = await axios.get(URL, {
+        withCredentials: true,
+      });
 
       setProduct(res.data.data);
     } catch (error) {

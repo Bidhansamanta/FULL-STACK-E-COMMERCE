@@ -21,8 +21,7 @@ export function UserContextProvider({ children }) {
 
       setUser(res.data.data.users);
     } catch (error) {
-      console.log(error.response?.data || error.message);
-      setError(error.message);
+      setError(error.response?.data?.message || error.message);
     } finally {
       setLoading(false);
     }
