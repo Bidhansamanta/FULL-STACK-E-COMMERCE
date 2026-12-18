@@ -35,17 +35,6 @@ const Navbar = () => {
 
       {/* Right Section */}
       <div className="flex items-center gap-3 sm:gap-5">
-        {/* Search */}
-        <div className="hidden md:flex items-center gap-2 bg-[#171717] border border-white/10 rounded-lg px-3 py-2 w-52 lg:w-64 focus-within:border-[#D4AF62]/50 transition">
-          <Search size={18} className="text-gray-500" />
-
-          <input
-            type="text"
-            placeholder="Search here..."
-            className="w-full bg-transparent outline-none text-sm text-white placeholder:text-gray-500"
-          />
-        </div>
-
         {/* Notifications */}
         <button
           type="button"

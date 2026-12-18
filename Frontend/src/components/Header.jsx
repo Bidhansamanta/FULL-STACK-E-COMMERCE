@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 
 import { ProductContext } from "../context/Product/ProductContext";
+import { CartContext } from "../context/Cart/CartContext";
+import { WishlistContext } from "../context/Wishlist/WishlistContext";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,8 +24,19 @@ const Header = () => {
   const [category, setCategory] = useState("");
 
   const { product = [] } = useContext(ProductContext);
+  const { cartItems = [] } = useContext(CartContext);
+  const { wishlistItems } = useContext(WishlistContext);
 
   const navigate = useNavigate();
+
+  // Add To Card Count
+  const totalCartItems = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0,
+  );
+
+  // Add To WishList Count
+  const totalWishListItems = wishlistItems.length;
 
   // Search Products
   const filterProduct = product.filter((item) => {
@@ -191,7 +204,7 @@ const Header = () => {
             />
 
             <span className="absolute -top-2 -right-2 bg-[#D4AF62] text-black text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
-              0
+              {totalWishListItems}
             </span>
           </NavLink>
 
@@ -208,7 +221,7 @@ const Header = () => {
             />
 
             <span className="absolute -top-2 -right-2 bg-[#D4AF62] text-black text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
-              0
+              {totalCartItems}
             </span>
           </NavLink>
 

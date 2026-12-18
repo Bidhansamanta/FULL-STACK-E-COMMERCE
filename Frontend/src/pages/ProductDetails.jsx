@@ -2,14 +2,26 @@ import { useContext } from "react";
 import { useParams, NavLink } from "react-router-dom";
 import { ProductContext } from "../context/Product/ProductContext";
 import { ShoppingBag, Heart, Star, Package, ArrowLeft } from "lucide-react";
+import { CartContext } from "../context/Cart/CartContext";
+import { WishlistContext } from "../context/Wishlist/WishlistContext";
 
 const ProductDetails = () => {
   const { id } = useParams();
 
+  // Product Context
   const { product } = useContext(ProductContext);
 
+  // Cart Context
+  const { addToCart } = useContext(CartContext);
+
+  // Wishlist Context
+  const { wishlistItems, addWishList, removeWishList } =
+    useContext(WishlistContext);
+
+  // Find Product
   const item = product?.find((curElem) => curElem._id === id);
 
+  // Product Not Found
   if (!item) {
     return (
       <div className="min-h-screen bg-[#080808] flex flex-col items-center justify-center text-white">
@@ -23,6 +35,23 @@ const ProductDetails = () => {
   }
 
   const { title, image, description, category, price, stock, rating } = item;
+
+  // Add to Cart Handler
+  const handleAddToCart = () => {
+    addToCart(item);
+  };
+
+  // Check Wishlist
+  const isWishlisted = wishlistItems.some((product) => product._id === id);
+
+  // Wishlist Handler
+  const handleWishlist = () => {
+    if (isWishlisted) {
+      removeWishList(id);
+    } else {
+      addWishList(item);
+    }
+  };
 
   return (
     <section className="min-h-screen bg-[#080808] px-5 py-12 sm:px-8 lg:px-12">
@@ -80,13 +109,16 @@ const ProductDetails = () => {
               }`}
             >
               <Package size={18} />
+
               {stock > 0 ? `${stock} In Stock` : "Out of Stock"}
             </div>
 
             {/* Buttons */}
             <div className="flex flex-wrap gap-4">
+              {/* Add to Cart */}
               <button
                 type="button"
+                onClick={handleAddToCart}
                 disabled={stock <= 0}
                 className="flex-1 flex items-center justify-center gap-2 bg-[#D4AF62] text-black font-semibold py-3 px-5 rounded-lg hover:bg-[#c49d4e] transition disabled:opacity-40"
               >
@@ -94,12 +126,18 @@ const ProductDetails = () => {
                 Add to Cart
               </button>
 
+              {/* Wishlist */}
               <button
                 type="button"
+                onClick={handleWishlist}
                 className="flex items-center justify-center gap-2 border border-[#D4AF62] text-[#D4AF62] px-5 py-3 rounded-lg hover:bg-[#D4AF62] hover:text-black transition"
               >
-                <Heart size={19} />
-                Wishlist
+                <Heart
+                  size={19}
+                  className={isWishlisted ? "fill-[#D4AF62]" : ""}
+                />
+
+                {isWishlisted ? "Wishlisted" : "Wishlist"}
               </button>
             </div>
           </div>

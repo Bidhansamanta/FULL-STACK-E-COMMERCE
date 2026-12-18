@@ -1,29 +1,45 @@
+
 import { NavLink } from "react-router-dom";
 import { Heart, ShoppingBag, Star, Package } from "lucide-react";
+import { useContext } from "react";
+import { CartContext } from "../context/Cart/CartContext";
+import { WishlistContext } from "../context/Wishlist/WishlistContext";
 
 const ProductCard = ({ item }) => {
   const { _id, title, image, description, category, price, stock, rating } =
     item;
 
+  const { addToCart } = useContext(CartContext);
+
+  // Wishlist Context
+  const { wishlistItems, addWishList, removeWishList } =
+    useContext(WishlistContext);
+
+  // Check Wishlist Product
+  const isWishlisted = wishlistItems.some(
+    (product) => product._id === _id
+  );
+
   // Wishlist Handler
   const handleWishlist = (e) => {
     e.stopPropagation();
 
-    console.log("Wishlist Product:", _id);
+    if (isWishlisted) {
+      removeWishList(_id);
+    } else {
+      addWishList(item);
+    }
   };
 
   // Add to Cart Handler
   const handleAddToCart = (e) => {
-    e.stopPropagation();
-
-    console.log("Add to Cart Product:", _id);
+    addToCart(item);
   };
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#D4AF62]/20 bg-[#111111] transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF62]/60 hover:shadow-xl hover:shadow-[#D4AF62]/10">
       {/* Product Image */}
       <div className="relative flex h-32 shrink-0 items-center justify-center overflow-hidden bg-[#181818] p-3 sm:h-40 lg:h-44">
-        {/* Product Details Link */}
         <NavLink
           to={`/productdetails/${_id}`}
           className="flex h-full w-full items-center justify-center"
@@ -44,16 +60,24 @@ const ProductCard = ({ item }) => {
         <button
           type="button"
           onClick={handleWishlist}
-          aria-label="Add to wishlist"
+          aria-label={
+            isWishlisted ? "Remove from wishlist" : "Add to wishlist"
+          }
           className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AF62]/30 bg-[#080808] text-[#D4AF62] transition hover:bg-[#D4AF62] hover:text-black"
         >
-          <Heart size={16} />
+          <Heart
+            size={16}
+            className={
+              isWishlisted
+                ? "fill-[#D4AF62] text-[#D4AF62]"
+                : "text-[#D4AF62]"
+            }
+          />
         </button>
       </div>
 
       {/* Product Details */}
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        {/* Product Title */}
         <NavLink to={`/productdetails/${_id}`}>
           <h3 className="mb-1 line-clamp-1 text-sm font-semibold text-white transition-colors group-hover:text-[#D4AF62] sm:text-base">
             {title}
