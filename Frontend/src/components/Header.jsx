@@ -65,7 +65,6 @@ const Header = () => {
     { name: "Home", path: "/" },
     { name: "Shop", path: "/shop" },
     { name: "Categories", path: "/categories" },
-    { name: "New Arrivals", path: "/newarrivals" },
     { name: "About", path: "/about" },
     { name: "Contact", path: "/contact" },
   ];

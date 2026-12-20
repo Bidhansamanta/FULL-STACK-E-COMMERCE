@@ -202,8 +202,8 @@ const AddProduct = () => {
                   <option>Home & Decor</option>
                   <option>Beauty</option>
                   <option>Sports</option>
-                  <option>Bags</option>
-                  <option>Accessories</option>
+                  <option>Toys</option>
+                  <option>Footwear</option>
                 </select>
               </div>
             </div>

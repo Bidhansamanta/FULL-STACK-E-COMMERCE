@@ -3,7 +3,6 @@ import { Route, Routes } from "react-router-dom";
 // User Pages
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
-import NewArrivals from "./pages/NewArrivals";
 import About from "./pages/About";
 import SignUp from "./pages/SignUp";
 import Login from "./pages/Login";
@@ -28,6 +27,7 @@ import Orders from "./admin/pages/Orders";
 import Customers from "./admin/pages/Customers";
 import Inventory from "./admin/pages/Inventory";
 import AddProduct from "./admin/pages/AddProduct";
+import CategoryDetails from "./pages/CategoryDetails";
 
 const App = () => {
   return (
@@ -37,7 +37,7 @@ const App = () => {
         <Route index element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/productdetails/:id" element={<ProductDetails />} />
-        <Route path="/newarrivals" element={<NewArrivals />} />
+        <Route path="/categories/:categoryName" element={<CategoryDetails />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/about" element={<About />} />
         <Route path="/signup" element={<SignUp />} />

@@ -121,12 +121,6 @@ const Slider = () => {
                       />
                     </button>
                   </NavLink>
-
-                  <NavLink to="/newarrivals">
-                    <button className="border border-white/40 text-white px-6 py-3.5 sm:px-8 sm:py-4 text-sm font-semibold hover:border-[#D4AF62] hover:text-[#D4AF62] transition-all duration-300">
-                      View Collection
-                    </button>
-                  </NavLink>
                 </div>
 
                 {/* Slide Number */}
