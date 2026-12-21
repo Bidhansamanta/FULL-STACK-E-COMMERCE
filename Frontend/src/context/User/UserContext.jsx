@@ -19,7 +19,7 @@ export function UserContextProvider({ children }) {
         withCredentials: true,
       });
 
-      setUser(res.data.data.users);
+      setUser(res.data.message.users);
     } catch (error) {
       setError(error.response?.data?.message || error.message);
     } finally {

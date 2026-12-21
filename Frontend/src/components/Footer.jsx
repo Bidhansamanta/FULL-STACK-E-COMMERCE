@@ -20,14 +20,13 @@ const Footer = () => {
     { name: "Home", path: "/" },
     { name: "Shop", path: "/shop" },
     { name: "Categories", path: "/categories" },
-    { name: "New Arrivals", path: "/newarrivals" },
     { name: "About Us", path: "/about" },
     { name: "Contact Us", path: "/contact" },
   ];
 
   const customerLinks = [
     { name: "My Account", path: "/profile" },
-    { name: "My Orders", path: "/orders" },
+    { name: "My Orders", path: "/my-order" },
     { name: "Wishlist", path: "/wishlist" },
     { name: "Shopping Cart", path: "/cart" },
     { name: "Privacy Policy", path: "/privacy-policy" },

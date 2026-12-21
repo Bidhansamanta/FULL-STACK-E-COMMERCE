@@ -1,8 +1,6 @@
-
 const Contact = () => {
   return (
     <section className="min-h-screen bg-[#080808] text-white px-5 py-16 sm:px-10 lg:px-20">
-
       {/* Header */}
       <div className="text-center mb-14">
         <p className="text-[#D4AF62] uppercase tracking-[5px] text-sm mb-3">
@@ -14,14 +12,13 @@ const Contact = () => {
         </h1>
 
         <p className="text-gray-400 max-w-2xl mx-auto mt-5 leading-7">
-          Have a question or need assistance? We'd love to hear from you.
-          Get in touch with our team.
+          Have a question or need assistance? We'd love to hear from you. Get in
+          touch with our team.
         </p>
       </div>
 
       {/* Contact Content */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
-
         {/* Contact Information */}
         <div>
           <p className="text-[#D4AF62] uppercase tracking-widest text-sm mb-3">
@@ -85,6 +82,7 @@ const Contact = () => {
               <label className="block text-sm mb-2">Full Name</label>
               <input
                 type="text"
+                name="userName"
                 placeholder="Enter your full name"
                 className="w-full bg-[#080808] border border-white/10 rounded-md px-4 py-3 outline-none focus:border-[#D4AF62] transition"
               />
@@ -125,7 +123,6 @@ const Contact = () => {
             </button>
           </form>
         </div>
-
       </div>
     </section>
   );

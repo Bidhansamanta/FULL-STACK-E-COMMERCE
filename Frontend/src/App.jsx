@@ -13,6 +13,7 @@ import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
 import Profile from "./pages/Profile";
 import ProductDetails from "./pages/ProductDetails";
+import MyOrder from "./pages/MyOrder";
 
 // Layouts
 import Layout from "./components/Layout";
@@ -28,6 +29,7 @@ import Customers from "./admin/pages/Customers";
 import Inventory from "./admin/pages/Inventory";
 import AddProduct from "./admin/pages/AddProduct";
 import CategoryDetails from "./pages/CategoryDetails";
+import CheckOut from "./pages/CheckOut";
 
 const App = () => {
   return (
@@ -47,6 +49,8 @@ const App = () => {
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/my-order" element={<MyOrder />} />
+        <Route path="/checkout" element={<CheckOut />} />
       </Route>
 
       {/* Admin Routes */}

@@ -239,14 +239,15 @@ const Cart = () => {
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => alert("Checkout page coming soon!")}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF62] px-4 py-3 text-xs font-bold text-black transition duration-300 hover:bg-[#e5c47d] sm:mt-7 sm:py-3.5 sm:text-sm"
-              >
-                Proceed to Checkout
-                <ArrowRight size={17} />
-              </button>
+              <NavLink to="/checkout">
+                <button
+                  type="button"
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF62] px-4 py-3 text-xs font-bold text-black transition duration-300 hover:bg-[#e5c47d] sm:mt-7 sm:py-3.5 sm:text-sm"
+                >
+                  Proceed to Checkout
+                  <ArrowRight size={17} />
+                </button>
+              </NavLink>
 
               <NavLink
                 to="/shop"

@@ -60,7 +60,7 @@ const loginUser = asyncHandler(async (req, res) => {
   // 2. Find user
   const userInfo = await User.findOne({
     email: email.trim().toLowerCase(),
-  }).select("+password");
+  })
 
   if (!userInfo) {
     throw new ApiError(404, "User not found");

@@ -1,6 +1,5 @@
-
-import { NavLink } from "react-router-dom";
-import { Heart, ShoppingBag, Star, Package } from "lucide-react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { Heart, ShoppingBag, Star, Package, Zap } from "lucide-react";
 import { useContext } from "react";
 import { CartContext } from "../context/Cart/CartContext";
 import { WishlistContext } from "../context/Wishlist/WishlistContext";
@@ -11,14 +10,14 @@ const ProductCard = ({ item }) => {
 
   const { addToCart } = useContext(CartContext);
 
+  const navigate = useNavigate();
+
   // Wishlist Context
   const { wishlistItems, addWishList, removeWishList } =
     useContext(WishlistContext);
 
   // Check Wishlist Product
-  const isWishlisted = wishlistItems.some(
-    (product) => product._id === _id
-  );
+  const isWishlisted = wishlistItems.some((product) => product._id === _id);
 
   // Wishlist Handler
   const handleWishlist = (e) => {
@@ -32,8 +31,16 @@ const ProductCard = ({ item }) => {
   };
 
   // Add to Cart Handler
-  const handleAddToCart = (e) => {
+  const handleAddToCart = () => {
     addToCart(item);
+  };
+
+  // Buy Now Handler
+  const handleBuyNow = () => {
+    if (stock <= 0) return;
+
+    addToCart(item);
+    navigate("/checkout");
   };
 
   return (
@@ -60,17 +67,13 @@ const ProductCard = ({ item }) => {
         <button
           type="button"
           onClick={handleWishlist}
-          aria-label={
-            isWishlisted ? "Remove from wishlist" : "Add to wishlist"
-          }
+          aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AF62]/30 bg-[#080808] text-[#D4AF62] transition hover:bg-[#D4AF62] hover:text-black"
         >
           <Heart
             size={16}
             className={
-              isWishlisted
-                ? "fill-[#D4AF62] text-[#D4AF62]"
-                : "text-[#D4AF62]"
+              isWishlisted ? "fill-[#D4AF62] text-[#D4AF62]" : "text-[#D4AF62]"
             }
           />
         </button>
@@ -122,10 +125,21 @@ const ProductCard = ({ item }) => {
           type="button"
           onClick={handleAddToCart}
           disabled={stock <= 0}
-          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF62] bg-[#D4AF62] px-2 py-2.5 text-xs font-semibold text-black transition duration-300 hover:bg-transparent hover:text-[#D4AF62] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:py-3 sm:text-sm"
+          className="mb-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF62] bg-[#D4AF62] px-2 py-2.5 text-xs font-semibold text-black transition duration-300 hover:bg-transparent hover:text-[#D4AF62] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:py-3 sm:text-sm"
         >
           <ShoppingBag size={15} />
           Add to Cart
+        </button>
+
+        {/* Buy Now */}
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          disabled={stock <= 0}
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#D4AF62]/60 bg-transparent px-2 py-2.5 text-xs font-semibold text-[#D4AF62] transition duration-300 hover:bg-[#D4AF62] hover:text-black disabled:cursor-not-allowed disabled:opacity-40 sm:gap-2 sm:py-3 sm:text-sm"
+        >
+          <Zap size={15} />
+          Buy Now
         </button>
       </div>
     </div>

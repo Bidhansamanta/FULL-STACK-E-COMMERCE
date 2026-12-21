@@ -19,7 +19,7 @@ export function ProductContextProvider({ children }) {
         withCredentials: true,
       });
 
-      setProduct(res.data.data);
+      setProduct(res.data.message);
     } catch (error) {
       setError(error.response?.data?.message || error.message);
       console.log("Error fetching products:", error);

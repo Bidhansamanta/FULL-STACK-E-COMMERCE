@@ -9,6 +9,8 @@ import { NavLink } from "react-router-dom";
 
 const Home = () => {
   const { product, loading, error } = useContext(ProductContext);
+  const products = Array.isArray(product) ? product : [];
+  console.log(products);
 
   return (
     <>
@@ -56,9 +58,9 @@ const Home = () => {
         {/* Products */}
         {!loading &&
           !error &&
-          (product.length > 0 ? (
+          (products.length > 0 ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-6">
-              {product.map((item) => (
+              {products.map((item) => (
                 <ProductCard key={item._id} item={item} />
               ))}
             </div>

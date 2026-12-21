@@ -9,6 +9,8 @@ import {
   ShoppingCart,
   UserRound,
   ShoppingBag,
+  Package,
+  ChevronDown,
 } from "lucide-react";
 
 import { ProductContext } from "../context/Product/ProductContext";
@@ -18,28 +20,33 @@ import { WishlistContext } from "../context/Wishlist/WishlistContext";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
 
-  const { product = [] } = useContext(ProductContext);
+  const { product  } = useContext(ProductContext);
+
+  const products = Array.isArray(product) ? product : [];
+
+
   const { cartItems = [] } = useContext(CartContext);
   const { wishlistItems } = useContext(WishlistContext);
 
   const navigate = useNavigate();
 
-  // Add To Card Count
+  // Add To Cart Count
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0,
   );
 
-  // Add To WishList Count
+  // Add To Wishlist Count
   const totalWishListItems = wishlistItems.length;
 
   // Search Products
-  const filterProduct = product.filter((item) => {
+  const filterProduct = products.filter((item) => {
     return (
       item.title?.toLowerCase().includes(title.toLowerCase()) ||
       item.description?.toLowerCase().includes(description.toLowerCase()) ||
@@ -121,6 +128,7 @@ const Header = () => {
             onClick={() => {
               setIsMenuOpen(!isMenuOpen);
               setIsSearchOpen(false);
+              setIsProfileOpen(false);
             }}
             className="lg:hidden text-white hover:text-[#D4AF62] transition"
             aria-label="Toggle navigation menu"
@@ -135,6 +143,7 @@ const Header = () => {
             onClick={() => {
               setIsMenuOpen(false);
               setIsSearchOpen(false);
+              setIsProfileOpen(false);
             }}
           >
             <ShoppingBag
@@ -182,6 +191,7 @@ const Header = () => {
             onClick={() => {
               setIsSearchOpen(!isSearchOpen);
               setIsMenuOpen(false);
+              setIsProfileOpen(false);
             }}
             className="md:hidden text-white hover:text-[#D4AF62] transition"
             aria-label="Toggle search"
@@ -224,14 +234,73 @@ const Header = () => {
             </span>
           </NavLink>
 
-          {/* Profile */}
-          <NavLink
-            to="/profile"
-            className="text-white hover:text-[#D4AF62] transition shrink-0"
-            aria-label="Profile"
-          >
-            <UserRound size={21} strokeWidth={1.7} className="sm:w-6 sm:h-6" />
-          </NavLink>
+          {/* Profile Dropdown */}
+          <div className="relative hidden lg:block">
+            <button
+              onClick={() => setIsProfileOpen(!isProfileOpen)}
+              className="flex items-center gap-1 text-white hover:text-[#D4AF62] transition shrink-0"
+              aria-label="Profile menu"
+              aria-expanded={isProfileOpen}
+            >
+              <UserRound
+                size={21}
+                strokeWidth={1.7}
+                className="sm:w-6 sm:h-6"
+              />
+
+              <ChevronDown
+                size={14}
+                className={`transition-transform duration-300 ${
+                  isProfileOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {isProfileOpen && (
+              <div className="absolute right-0 top-full mt-3 w-48 bg-[#111111] border border-[#D4AF62]/20 rounded-xl shadow-2xl overflow-hidden z-[100]">
+                <div className="px-4 py-3 border-b border-white/10">
+                  <p className="text-xs text-gray-500 uppercase tracking-wider">
+                    My Account
+                  </p>
+                  <p className="text-sm text-white font-semibold mt-1">
+                    Welcome Back
+                  </p>
+                </div>
+
+                <NavLink
+                  to="/profile"
+                  onClick={() => setIsProfileOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-4 py-3 text-sm transition ${
+                      isActive
+                        ? "text-[#D4AF62] bg-[#D4AF62]/10"
+                        : "text-gray-300 hover:bg-[#D4AF62]/10 hover:text-[#D4AF62]"
+                    }`
+                  }
+                >
+                  <UserRound size={17} />
+                  My Profile
+                </NavLink>
+
+                <div className="h-px bg-white/10" />
+
+                <NavLink
+                  to="/my-order"
+                  onClick={() => setIsProfileOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-4 py-3 text-sm transition ${
+                      isActive
+                        ? "text-[#D4AF62] bg-[#D4AF62]/10"
+                        : "text-gray-300 hover:bg-[#D4AF62]/10 hover:text-[#D4AF62]"
+                    }`
+                  }
+                >
+                  <Package size={17} />
+                  My Orders
+                </NavLink>
+              </div>
+            )}
+          </div>
 
           {/* Desktop Login & Signup */}
           <div className="hidden lg:flex items-center gap-2 xl:gap-3">
@@ -309,6 +378,22 @@ const Header = () => {
           >
             <UserRound size={20} />
             <span className="text-sm uppercase tracking-wider">My Account</span>
+          </NavLink>
+
+          {/* Mobile My Orders */}
+          <NavLink
+            to="/my-order"
+            onClick={() => setIsMenuOpen(false)}
+            className={({ isActive }) =>
+              `flex items-center gap-3 transition ${
+                isActive
+                  ? "text-[#D4AF62]"
+                  : "text-gray-300 hover:text-[#D4AF62]"
+              }`
+            }
+          >
+            <Package size={20} />
+            <span className="text-sm uppercase tracking-wider">My Orders</span>
           </NavLink>
 
           {/* Mobile Login & Signup */}

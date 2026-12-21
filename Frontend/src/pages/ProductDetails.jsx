@@ -1,12 +1,20 @@
 import { useContext } from "react";
-import { useParams, NavLink } from "react-router-dom";
+import { useParams, NavLink, useNavigate } from "react-router-dom";
 import { ProductContext } from "../context/Product/ProductContext";
-import { ShoppingBag, Heart, Star, Package, ArrowLeft } from "lucide-react";
+import {
+  ShoppingBag,
+  Heart,
+  Star,
+  Package,
+  ArrowLeft,
+  Zap,
+} from "lucide-react";
 import { CartContext } from "../context/Cart/CartContext";
 import { WishlistContext } from "../context/Wishlist/WishlistContext";
 
 const ProductDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
 
   // Product Context
   const { product } = useContext(ProductContext);
@@ -39,6 +47,14 @@ const ProductDetails = () => {
   // Add to Cart Handler
   const handleAddToCart = () => {
     addToCart(item);
+  };
+
+  // Buy Now Handler
+  const handleBuyNow = () => {
+    if (stock <= 0) return;
+
+    addToCart(item);
+    navigate("/checkout");
   };
 
   // Check Wishlist
@@ -120,10 +136,21 @@ const ProductDetails = () => {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={stock <= 0}
-                className="flex-1 flex items-center justify-center gap-2 bg-[#D4AF62] text-black font-semibold py-3 px-5 rounded-lg hover:bg-[#c49d4e] transition disabled:opacity-40"
+                className="flex-1 flex items-center justify-center gap-2 bg-[#D4AF62] text-black font-semibold py-3 px-5 rounded-lg hover:bg-[#c49d4e] transition disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <ShoppingBag size={19} />
                 Add to Cart
+              </button>
+
+              {/* Buy Now */}
+              <button
+                type="button"
+                onClick={handleBuyNow}
+                disabled={stock <= 0}
+                className="flex-1 flex items-center justify-center gap-2 border border-[#D4AF62] text-[#D4AF62] font-semibold py-3 px-5 rounded-lg hover:bg-[#D4AF62] hover:text-black transition disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <Zap size={19} />
+                Buy Now
               </button>
 
               {/* Wishlist */}

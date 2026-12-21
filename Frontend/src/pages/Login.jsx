@@ -40,18 +40,18 @@ const Login = () => {
         withCredentials: true,
       });
 
-      setSuccess(res.data.message || "Login successful!");
+      setSuccess(res.data.data || "Login successful!");
 
       setUserInfo({
         email: "",
         password: "",
       });
 
-      const loggedInUser = res.data.data.userInfo;
+      const loggedInUser = res.data.message?.userInfo;
 
       // Redirect after successful login
       setTimeout(() => {
-        if (loggedInUser.role  === "admin") {
+        if (loggedInUser.role === "admin") {
           navigate("/admin");
         } else {
           navigate("/");

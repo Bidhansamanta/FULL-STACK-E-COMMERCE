@@ -15,7 +15,6 @@ import productRouter from "./routes/product.route.js";
 // Order Router
 import orderRouter from "./routes/order.route.js";
 
-
 dotenv.config({
   path: "./.env",
 });
@@ -40,7 +39,6 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
-
 
 // Auth User Route
 app.use("/api/v1/user", userRouter);

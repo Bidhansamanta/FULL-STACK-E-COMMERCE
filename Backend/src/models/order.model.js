@@ -58,45 +58,45 @@ const orderSchema = new Schema(
       ref: "User",
       required: true,
     },
-    paymentInfo: {
-      id: {
-        type: String,
-        required: true,
-      },
-      status: {
-        type: String,
-        required: true,
-      },
-      paidAt: {
-        type: Date,
-        // required: true,
-      },
-      itemPrice: {
-        type: Number,
-        required: true,
-        default: 0,
-      },
-      taxPrice: {
-        type: Number,
-        required: true,
-        default: 0,
-      },
-      shippingPrice: {
-        type: Number,
-        required: true,
-        default: 0,
-      },
-      totolPrice: {
-        type: Number,
-        required: true,
-        default: 0,
-      },
-      deliveryAt: Date,
-      createdAt: {
-        type: Date,
-        default: Date.now(),
-      },
-    },
+    // paymentInfo: {
+    //   id: {
+    //     type: String,
+    //     required: true,
+    //   },
+    //   status: {
+    //     type: String,
+    //     required: true,
+    //   },
+    //   paidAt: {
+    //     type: Date,
+    //     required: true,
+    //   },
+    //   itemPrice: {
+    //     type: Number,
+    //     required: true,
+    //     default: 0,
+    //   },
+    //   taxPrice: {
+    //     type: Number,
+    //     required: true,
+    //     default: 0,
+    //   },
+    //   shippingPrice: {
+    //     type: Number,
+    //     required: true,
+    //     default: 0,
+    //   },
+    //   totolPrice: {
+    //     type: Number,
+    //     required: true,
+    //     default: 0,
+    //   },
+    //   deliveryAt: Date,
+    //   createdAt: {
+    //     type: Date,
+    //     default: Date.now(),
+    //   },
+    // },
   },
   { timestamps: true },
 );

@@ -8,20 +8,20 @@ const createNewOrder = asyncHandler(async (req, res, next) => {
   const {
     shippingInfo,
     orderItem,
-    paymentInfo,
-    itemPrice,
-    taxPrice,
-    shippingPrice,
+    // paymentInfo,
+    // itemPrice,
+    // taxPrice,
+    // shippingPrice,
   } = req.body;
 
   const newOrder = await Order.create({
     shippingInfo,
     orderItem,
-    paymentInfo,
-    itemPrice,
-    taxPrice,
-    shippingPrice,
-    paidAt: Date.now(),
+    // paymentInfo,
+    // itemPrice,
+    // taxPrice,
+    // shippingPrice,
+    // paidAt: Date.now(),
     user: req.user._id,
   });
 
@@ -41,4 +41,13 @@ const createNewOrder = asyncHandler(async (req, res, next) => {
     );
 });
 
-export { createNewOrder };
+// My Order
+const getMyOrder = asyncHandler(async (req, res) => {
+  const orders = (await Order.find({ user: req.user._id }));
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, orders, "Your orders fetched successfully"));
+});
+
+export { createNewOrder, getMyOrder };
