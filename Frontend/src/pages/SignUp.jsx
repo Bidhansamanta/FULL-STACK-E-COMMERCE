@@ -35,9 +35,15 @@ const SignUp = () => {
       setError("");
       setSuccess("");
 
-      const res = await axios.post(URL, userInfo);
+      const res = await axios.post(URL, userInfo, {
+        withCredentials: true,
+      });
 
-      setSuccess(res.data.message || "Registration Successful!");
+      const message = res.data?.message;
+
+      setSuccess(
+        typeof message === "string" ? message : "Registration Successful!",
+      );
 
       setUserInfo({
         userName: "",
@@ -45,9 +51,15 @@ const SignUp = () => {
         password: "",
       });
     } catch (error) {
+      const message = error.response?.data?.message;
+
       setError(
-        error.response?.data?.message || error.message || "Registration failed",
+        typeof message === "string"
+          ? message
+          : "Registration failed. Please try again.",
       );
+
+      console.error("Registration Error:", error.response?.data || error);
     } finally {
       setLoading(false);
     }

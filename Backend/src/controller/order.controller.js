@@ -72,4 +72,12 @@ const getOrderById = asyncHandler(async (req, res) => {
     .json(new ApiResponse(200, order, "Order fetched successfully"));
 });
 
-export { createNewOrder, getMyOrders, getOrderById };
+const getAllOrder = asyncHandler(async (req, res) => {
+  const allOrders = await Order.find().populate("user");
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, allOrders, "All order Fetch Successfully"));
+});
+
+export { createNewOrder, getMyOrders, getOrderById, getAllOrder };

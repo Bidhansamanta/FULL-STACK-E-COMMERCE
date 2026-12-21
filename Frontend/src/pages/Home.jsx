@@ -10,8 +10,7 @@ import { NavLink } from "react-router-dom";
 
 const Home = () => {
   const { product, loading, error } = useContext(ProductContext);
-  const products = Array.isArray(product) ? product : [];
-  console.log(products);
+  const products = Array.isArray(product) ? product : []; 
 
   return (
     <>
