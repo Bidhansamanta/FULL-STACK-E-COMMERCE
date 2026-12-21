@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import {
   ArrowLeft,
@@ -16,6 +16,7 @@ import {
 import { CartContext } from "../context/Cart/CartContext";
 
 const CheckOut = () => {
+  const navigate = useNavigate();
   const { cartItems, setCartItems } = useContext(CartContext);
 
   const [paymentMethod, setPaymentMethod] = useState("cod");
@@ -134,12 +135,15 @@ const CheckOut = () => {
         withCredentials: true,
       });
 
-      // Clear cart after successful order creation
-      setCartItems([]);
+      if (res.status === 201) {
+        const orderId = res.data.data.orderId;
 
-      alert("Order created successfully!");
+        setCartItems([]);
+
+        navigate(`/order-success/${orderId}`);
+      }
     } catch (error) {
-      console.log(error.response?.data || error.message);
+      console.log(error.res?.data || error.message);
       alert("Order creation failed!");
     }
   };

@@ -30,6 +30,7 @@ import Inventory from "./admin/pages/Inventory";
 import AddProduct from "./admin/pages/AddProduct";
 import CategoryDetails from "./pages/CategoryDetails";
 import CheckOut from "./pages/CheckOut";
+import OrderSuccess from "./pages/OrderSuccess";
 
 const App = () => {
   return (
@@ -51,6 +52,7 @@ const App = () => {
         <Route path="/profile" element={<Profile />} />
         <Route path="/my-order" element={<MyOrder />} />
         <Route path="/checkout" element={<CheckOut />} />
+        <Route path="/order-success/:orderId" element={<OrderSuccess />} />
       </Route>
 
       {/* Admin Routes */}

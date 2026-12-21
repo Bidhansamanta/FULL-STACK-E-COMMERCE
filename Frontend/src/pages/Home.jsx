@@ -3,6 +3,7 @@ import CategoryCard from "../components/CategoryCard";
 import Slider from "../components/Slider";
 import { ProductContext } from "../context/Product/ProductContext";
 import ProductCard from "../components/ProductCard";
+import { ClipLoader } from "react-spinners";
 
 import { ArrowRight } from "lucide-react";
 import { NavLink } from "react-router-dom";
@@ -49,7 +50,13 @@ const Home = () => {
 
         {/* Loading */}
         {loading && (
-          <p className="text-white text-center py-10">Loading products...</p>
+          <div className="min-h-screen bg-[#090909] flex items-center justify-center">
+            <div className="text-center">
+              <ClipLoader color="#c6a15b" size={40} speedMultiplier={0.8} />
+
+              <p className="text-gray-400 mt-4">Loading your orders...</p>
+            </div>
+          </div>
         )}
 
         {/* Error */}

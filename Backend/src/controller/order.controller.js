@@ -34,20 +34,42 @@ const createNewOrder = asyncHandler(async (req, res, next) => {
     );
   }
 
-  return res
-    .status(201)
-    .json(
-      new ApiResponse(201, newOrder, "Your Order has been placed Successfully"),
-    );
+  return res.status(201).json(
+    new ApiResponse(
+      201,
+      {
+        order: newOrder,
+        orderId: newOrder._id,
+      },
+      "Your Order has been placed Successfully",
+    ),
+  );
 });
 
 // My Order
-const getMyOrder = asyncHandler(async (req, res) => {
-  const orders = (await Order.find({ user: req.user._id }));
+const getMyOrders = asyncHandler(async (req, res) => {
+  const orders = await Order.find({
+    user: req.user._id,
+  });
 
   return res
     .status(200)
     .json(new ApiResponse(200, orders, "Your orders fetched successfully"));
 });
 
-export { createNewOrder, getMyOrder };
+// Get Order By Id
+const getOrderById = asyncHandler(async (req, res) => {
+  const { orderId } = req.params;
+
+  const order = await Order.findById(orderId);
+
+  if (!order) {
+    throw new ApiError(404, "Order not found");
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, order, "Order fetched successfully"));
+});
+
+export { createNewOrder, getMyOrders, getOrderById };
