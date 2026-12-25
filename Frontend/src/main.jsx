@@ -6,6 +6,7 @@ import { ProductContextProvider } from "./context/Product/ProductContext.jsx";
 import { UserContextProvider } from "./context/User/UserContext.jsx";
 import { CartContextProvider } from "./context/Cart/CartContext.jsx";
 import { WishlistContextProvider } from "./context/Wishlist/WishlistContext.jsx";
+import ProfileContextProvider from "./context/Profile/ProfileContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
@@ -13,7 +14,9 @@ createRoot(document.getElementById("root")).render(
       <CartContextProvider>
         <ProductContextProvider>
           <UserContextProvider>
-            <App />
+            <ProfileContextProvider>
+              <App />
+            </ProfileContextProvider>
           </UserContextProvider>
         </ProductContextProvider>
       </CartContextProvider>

@@ -13,7 +13,7 @@ import { CartContext } from "../context/Cart/CartContext";
 import { WishlistContext } from "../context/Wishlist/WishlistContext";
 
 const ProductDetails = () => {
-  const { id } = useParams();
+  const { id } = useParams();   
   const navigate = useNavigate();
 
   // Product Context

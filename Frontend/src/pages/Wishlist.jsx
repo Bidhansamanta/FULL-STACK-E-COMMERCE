@@ -1,5 +1,11 @@
 import { useContext } from "react";
-import { Heart, Trash2, ShoppingBag } from "lucide-react";
+import {
+  Heart,
+  Trash2,
+  ShoppingBag,
+  ArrowRight,
+  UserRound,
+} from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { WishlistContext } from "../context/Wishlist/WishlistContext";
 
@@ -7,12 +13,35 @@ const Wishlist = () => {
   const { wishlistItems, removeWishList } = useContext(WishlistContext);
 
   return (
-    <section className="min-h-screen bg-[#080808] px-4 py-12 sm:px-8 lg:px-16">
+    <section className="min-h-screen bg-[#080808] px-4 py-8 sm:px-8 sm:py-12 lg:px-16">
       <div className="mx-auto max-w-7xl">
+        {/* Top Navigation */}
+        <div className="mb-8 flex items-center justify-between gap-3">
+          <NavLink
+            to="/shop"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF62]/40 px-4 py-2.5 text-xs font-medium text-[#D4AF62] transition duration-300 hover:bg-[#D4AF62] hover:text-black sm:text-sm group"
+          >
+            <ArrowRight
+              size={16}
+              className="rotate-180 transition group-hover:-translate-x-1"
+            />
+            Back to Shop
+          </NavLink>
+
+          <NavLink
+            to="/profile"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D4AF62]/30 bg-[#D4AF62]/10 px-4 py-2.5 text-xs font-medium text-[#D4AF62] transition duration-300 hover:bg-[#D4AF62] hover:text-black sm:text-sm"
+          >
+            <UserRound size={16} />
+            My Account
+          </NavLink>
+        </div>
+
         {/* Heading */}
         <div className="mb-10">
           <div className="mb-3 flex items-center gap-3">
             <Heart className="text-[#D4AF62]" size={26} />
+
             <h1 className="text-3xl font-semibold text-white">My Wishlist</h1>
           </div>
 
@@ -48,17 +77,18 @@ const Wishlist = () => {
             {wishlistItems.map((item) => (
               <div
                 key={item._id}
-                className="overflow-hidden rounded-xl border border-white/10 bg-[#111111]"
+                className="overflow-hidden rounded-xl border border-white/10 bg-[#111111] transition duration-300 hover:border-[#D4AF62]/40"
               >
                 {/* Product Image */}
                 <div className="relative flex h-56 items-center justify-center bg-white p-5">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-contain transition duration-300 hover:scale-105"
                   />
 
                   <button
+                    type="button"
                     onClick={() => removeWishList(item._id)}
                     className="absolute right-3 top-3 rounded-full bg-black/80 p-2 text-white transition hover:bg-red-500"
                     aria-label="Remove from wishlist"
@@ -77,7 +107,7 @@ const Wishlist = () => {
                     {item.title}
                   </h3>
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <p className="text-lg font-bold text-[#D4AF62]">
                       ₹{item.price}
                     </p>

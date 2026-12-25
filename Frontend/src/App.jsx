@@ -12,8 +12,11 @@ import Contact from "./pages/Contact";
 import Wishlist from "./pages/Wishlist";
 import Cart from "./pages/Cart";
 import Profile from "./pages/Profile";
+import CategoryDetails from "./pages/CategoryDetails";
 import ProductDetails from "./pages/ProductDetails";
 import MyOrder from "./pages/MyOrder";
+import CheckOut from "./pages/CheckOut";
+import OrderSuccess from "./pages/OrderSuccess";
 
 // Layouts
 import Layout from "./components/Layout";
@@ -28,9 +31,7 @@ import Orders from "./admin/pages/Orders";
 import Customers from "./admin/pages/Customers";
 import Inventory from "./admin/pages/Inventory";
 import AddProduct from "./admin/pages/AddProduct";
-import CategoryDetails from "./pages/CategoryDetails";
-import CheckOut from "./pages/CheckOut";
-import OrderSuccess from "./pages/OrderSuccess";
+import AdminProfile from "./admin/pages/AdminProfile";
 
 const App = () => {
   return (
@@ -63,6 +64,7 @@ const App = () => {
         <Route path="customers" element={<Customers />} />
         <Route path="inventory" element={<Inventory />} />
         <Route path="addproducts" element={<AddProduct />} />
+        <Route path="profile" element={<AdminProfile />} />
       </Route>
     </Routes>
   );

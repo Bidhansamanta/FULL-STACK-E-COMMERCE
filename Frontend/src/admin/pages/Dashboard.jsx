@@ -17,8 +17,6 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  console.log(users);
-
   const API = "http://localhost:8000/api/v1";
 
   // Fetch Dashboard Data

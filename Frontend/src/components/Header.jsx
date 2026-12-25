@@ -1,5 +1,7 @@
+
 import { useContext, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import axios from "axios";
 
 import {
   Menu,
@@ -11,11 +13,15 @@ import {
   ShoppingBag,
   Package,
   ChevronDown,
+  LogOut,
 } from "lucide-react";
 
 import { ProductContext } from "../context/Product/ProductContext";
 import { CartContext } from "../context/Cart/CartContext";
 import { WishlistContext } from "../context/Wishlist/WishlistContext";
+import { ProfileContext } from "../context/Profile/ProfileContext";
+
+const LOGOUT_URL = "http://localhost:8000/api/v1/user/logout-user";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,23 +32,26 @@ const Header = () => {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
 
-  const { product  } = useContext(ProductContext);
-
-  const products = Array.isArray(product) ? product : [];
-
-
+  const { product } = useContext(ProductContext);
   const { cartItems = [] } = useContext(CartContext);
   const { wishlistItems } = useContext(WishlistContext);
 
+  // Profile Context
+  const { profile, loading, setProfile } = useContext(ProfileContext);
+
+  const isLoggedIn = Boolean(profile);
+
+  const products = Array.isArray(product) ? product : [];
+
   const navigate = useNavigate();
 
-  // Add To Cart Count
+  // Cart Count
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
-    0,
+    0
   );
 
-  // Add To Wishlist Count
+  // Wishlist Count
   const totalWishListItems = wishlistItems.length;
 
   // Search Products
@@ -54,6 +63,7 @@ const Header = () => {
     );
   });
 
+  // Search Handler
   const handleSearchChange = (e) => {
     const value = e.target.value;
 
@@ -62,12 +72,36 @@ const Header = () => {
     setCategory(value);
   };
 
+  // Product Click
   const handleProductClick = (item) => {
     setTitle("");
+    setDescription("");
+    setCategory("");
     setIsSearchOpen(false);
     navigate(`/productdetails/${item._id}`);
   };
 
+  // Logout Handler
+  const handleLogout = async () => {
+    try {
+      await axios.get(LOGOUT_URL, {
+        withCredentials: true,
+      });
+
+      setProfile(null);
+      setIsProfileOpen(false);
+      setIsMenuOpen(false);
+
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error(
+        "Logout Error:",
+        error.response?.data || error.message
+      );
+    }
+  };
+
+  // Navigation Links
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Shop", path: "/shop" },
@@ -76,6 +110,7 @@ const Header = () => {
     { name: "Contact", path: "/contact" },
   ];
 
+  // Active Navigation Style
   const activeStyle = ({ isActive }) =>
     `relative py-2 transition-all duration-300 ${
       isActive
@@ -103,9 +138,13 @@ const Header = () => {
               />
 
               <div className="min-w-0">
-                <h3 className="text-sm text-white truncate">{item.title}</h3>
+                <h3 className="text-sm text-white truncate">
+                  {item.title}
+                </h3>
 
-                <p className="text-sm text-[#D4AF62]">₹{item.price}</p>
+                <p className="text-sm text-[#D4AF62]">
+                  ₹{item.price}
+                </p>
               </div>
             </div>
           ))
@@ -120,10 +159,13 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-[#080808] border-b border-[#D4AF62]/20 shadow-lg">
+
       {/* Main Navbar */}
       <nav className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-5">
+
         {/* Logo & Mobile Menu */}
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+
           <button
             onClick={() => {
               setIsMenuOpen(!isMenuOpen);
@@ -161,7 +203,11 @@ const Header = () => {
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navLinks.map((link) => (
-            <NavLink key={link.name} to={link.path} className={activeStyle}>
+            <NavLink
+              key={link.name}
+              to={link.path}
+              className={activeStyle}
+            >
               <span className="text-xs xl:text-sm font-medium uppercase tracking-wide">
                 {link.name}
               </span>
@@ -171,6 +217,7 @@ const Header = () => {
 
         {/* Right Side Icons */}
         <div className="flex items-center gap-2 sm:gap-4 lg:gap-3 xl:gap-5 shrink-0">
+
           {/* Desktop Search */}
           <div className="relative hidden md:flex items-center gap-2 bg-[#1B1B1B] border border-white/10 rounded-full px-3 lg:px-4 py-2.5 w-40 lg:w-48 xl:w-64 focus-within:border-[#D4AF62] transition">
             <Search size={19} className="text-gray-400 shrink-0" />
@@ -234,90 +281,112 @@ const Header = () => {
             </span>
           </NavLink>
 
-          {/* Profile Dropdown */}
-          <div className="relative hidden lg:block">
-            <button
-              onClick={() => setIsProfileOpen(!isProfileOpen)}
-              className="flex items-center gap-1 text-white hover:text-[#D4AF62] transition shrink-0"
-              aria-label="Profile menu"
-              aria-expanded={isProfileOpen}
-            >
-              <UserRound
-                size={21}
-                strokeWidth={1.7}
-                className="sm:w-6 sm:h-6"
-              />
+          {/* Desktop Authentication */}
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
 
-              <ChevronDown
-                size={14}
-                className={`transition-transform duration-300 ${
-                  isProfileOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+            {!loading &&
+              (isLoggedIn ? (
 
-            {isProfileOpen && (
-              <div className="absolute right-0 top-full mt-3 w-48 bg-[#111111] border border-[#D4AF62]/20 rounded-xl shadow-2xl overflow-hidden z-[100]">
-                <div className="px-4 py-3 border-b border-white/10">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider">
-                    My Account
-                  </p>
-                  <p className="text-sm text-white font-semibold mt-1">
-                    Welcome Back
-                  </p>
+                /* Desktop Profile Dropdown */
+                <div className="relative">
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsProfileOpen(!isProfileOpen);
+                      setIsMenuOpen(false);
+                    }}
+                    className={`flex items-center gap-2 rounded-full border px-3 py-2 transition duration-300 ${
+                      isProfileOpen
+                        ? "border-[#D4AF62] bg-[#D4AF62]/10 text-[#D4AF62]"
+                        : "border-white/10 text-white hover:border-[#D4AF62]/50 hover:text-[#D4AF62]"
+                    }`}
+                    aria-label="Profile menu"
+                    aria-expanded={isProfileOpen}
+                  >
+                    <UserRound size={21} />
+
+                    <ChevronDown
+                      size={15}
+                      className={`transition-transform duration-300 ${
+                        isProfileOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {/* Dropdown Menu */}
+                  {isProfileOpen && (
+                    <div className="absolute right-0 top-full mt-3 w-56 overflow-hidden rounded-xl border border-[#D4AF62]/20 bg-[#111111] shadow-2xl shadow-black/50 z-[100]">
+
+                      {/* User Info */}
+                      <div className="border-b border-white/10 px-4 py-4">
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#D4AF62]">
+                          Welcome Back
+                        </p>
+
+                        <p className="mt-1 truncate text-sm font-semibold text-white">
+                          {profile.userName ||
+                            profile.fullName ||
+                            "Customer"}
+                        </p>
+                      </div>
+
+                      {/* My Profile */}
+                      <NavLink
+                        to="/profile"
+                        onClick={() => setIsProfileOpen(false)}
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 transition hover:bg-[#D4AF62]/10 hover:text-[#D4AF62]"
+                      >
+                        <UserRound size={17} />
+                        My Profile
+                      </NavLink>
+
+                      {/* My Orders */}
+                      <NavLink
+                        to="/my-order"
+                        onClick={() => setIsProfileOpen(false)}
+                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 transition hover:bg-[#D4AF62]/10 hover:text-[#D4AF62]"
+                      >
+                        <Package size={17} />
+                        My Orders
+                      </NavLink>
+
+                      {/* Logout */}
+                      <div className="border-t border-white/10 p-2">
+                        <button
+                          type="button"
+                          onClick={handleLogout}
+                          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-red-400 transition hover:bg-red-500/10 hover:text-red-300"
+                        >
+                          <LogOut size={17} />
+                          Logout
+                        </button>
+                      </div>
+
+                    </div>
+                  )}
                 </div>
 
-                <NavLink
-                  to="/profile"
-                  onClick={() => setIsProfileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 text-sm transition ${
-                      isActive
-                        ? "text-[#D4AF62] bg-[#D4AF62]/10"
-                        : "text-gray-300 hover:bg-[#D4AF62]/10 hover:text-[#D4AF62]"
-                    }`
-                  }
-                >
-                  <UserRound size={17} />
-                  My Profile
-                </NavLink>
+              ) : (
 
-                <div className="h-px bg-white/10" />
+                <>
+                  <NavLink
+                    to="/login"
+                    className="px-3 xl:px-4 py-2 text-sm font-medium text-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-[#D4AF62] hover:text-black transition-all duration-300"
+                  >
+                    Login
+                  </NavLink>
 
-                <NavLink
-                  to="/my-order"
-                  onClick={() => setIsProfileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 text-sm transition ${
-                      isActive
-                        ? "text-[#D4AF62] bg-[#D4AF62]/10"
-                        : "text-gray-300 hover:bg-[#D4AF62]/10 hover:text-[#D4AF62]"
-                    }`
-                  }
-                >
-                  <Package size={17} />
-                  My Orders
-                </NavLink>
-              </div>
-            )}
+                  <NavLink
+                    to="/signup"
+                    className="px-4 xl:px-5 py-2 text-sm font-semibold text-black bg-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-transparent hover:text-[#D4AF62] transition-all duration-300"
+                  >
+                    Sign Up
+                  </NavLink>
+                </>
+              ))}
           </div>
 
-          {/* Desktop Login & Signup */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
-            <NavLink
-              to="/login"
-              className="px-3 xl:px-4 py-2 text-sm font-medium text-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-[#D4AF62] hover:text-black transition-all duration-300"
-            >
-              Login
-            </NavLink>
-
-            <NavLink
-              to="/signup"
-              className="px-4 xl:px-5 py-2 text-sm font-semibold text-black bg-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-transparent hover:text-[#D4AF62] transition-all duration-300"
-            >
-              Sign Up
-            </NavLink>
-          </div>
         </div>
       </nav>
 
@@ -353,6 +422,7 @@ const Header = () => {
         }`}
       >
         <div className="bg-[#101010] px-6 py-5 space-y-5">
+
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
@@ -370,52 +440,68 @@ const Header = () => {
             </NavLink>
           ))}
 
-          {/* Mobile Profile */}
-          <NavLink
-            to="/profile"
-            onClick={() => setIsMenuOpen(false)}
-            className="flex items-center gap-3 text-gray-300 hover:text-[#D4AF62] pt-3 border-t border-white/10"
-          >
-            <UserRound size={20} />
-            <span className="text-sm uppercase tracking-wider">My Account</span>
-          </NavLink>
-
-          {/* Mobile My Orders */}
-          <NavLink
-            to="/my-order"
-            onClick={() => setIsMenuOpen(false)}
-            className={({ isActive }) =>
-              `flex items-center gap-3 transition ${
-                isActive
-                  ? "text-[#D4AF62]"
-                  : "text-gray-300 hover:text-[#D4AF62]"
-              }`
-            }
-          >
-            <Package size={20} />
-            <span className="text-sm uppercase tracking-wider">My Orders</span>
-          </NavLink>
-
-          {/* Mobile Login & Signup */}
+          {/* Mobile Authentication */}
           <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-            <NavLink
-              to="/login"
-              onClick={() => setIsMenuOpen(false)}
-              className="flex-1 text-center px-4 py-3 text-sm font-medium text-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-[#D4AF62] hover:text-black transition-all duration-300"
-            >
-              Login
-            </NavLink>
 
-            <NavLink
-              to="/signup"
-              onClick={() => setIsMenuOpen(false)}
-              className="flex-1 text-center px-4 py-3 text-sm font-semibold text-black bg-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-transparent hover:text-[#D4AF62] transition-all duration-300"
-            >
-              Sign Up
-            </NavLink>
+            {!loading &&
+              (isLoggedIn ? (
+
+                <div className="flex w-full items-center justify-between gap-3">
+
+                  <NavLink
+                    to="/profile"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center gap-2 text-sm text-white hover:text-[#D4AF62] transition"
+                  >
+                    <UserRound size={21} />
+                    My Profile
+                  </NavLink>
+
+                  <NavLink
+                    to="/my-order"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center gap-2 text-sm text-gray-300 hover:text-[#D4AF62] transition"
+                  >
+                    <Package size={18} />
+                    My Orders
+                  </NavLink>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex items-center gap-2 text-sm text-red-400 hover:text-red-300 transition"
+                  >
+                    <LogOut size={18} />
+                    Logout
+                  </button>
+
+                </div>
+
+              ) : (
+
+                <>
+                  <NavLink
+                    to="/login"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex-1 text-center px-4 py-3 text-sm font-medium text-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-[#D4AF62] hover:text-black transition-all duration-300"
+                  >
+                    Login
+                  </NavLink>
+
+                  <NavLink
+                    to="/signup"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex-1 text-center px-4 py-3 text-sm font-semibold text-black bg-[#D4AF62] border border-[#D4AF62] rounded-full hover:bg-transparent hover:text-[#D4AF62] transition-all duration-300"
+                  >
+                    Sign Up
+                  </NavLink>
+                </>
+              ))}
           </div>
+
         </div>
       </div>
+
     </header>
   );
 };

@@ -144,7 +144,8 @@ const CheckOut = () => {
       }
     } catch (error) {
       console.log(error.res?.data || error.message);
-      alert("Order creation failed!");
+      alert("Please First Login");
+      navigate("/login");
     }
   };
 
