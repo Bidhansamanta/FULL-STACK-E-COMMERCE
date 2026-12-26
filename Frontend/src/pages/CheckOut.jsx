@@ -11,6 +11,9 @@ import {
   Package,
   Pencil,
   Check,
+  LockKeyhole,
+  X,
+  ArrowRight,
 } from "lucide-react";
 
 import { CartContext } from "../context/Cart/CartContext";
@@ -20,6 +23,7 @@ const CheckOut = () => {
   const { cartItems, setCartItems } = useContext(CartContext);
 
   const [paymentMethod, setPaymentMethod] = useState("cod");
+  const [showLoginPopup, setShowLoginPopup] = useState(false);
 
   // Load previously saved address
   const [formData, setFormData] = useState(() => {
@@ -144,8 +148,12 @@ const CheckOut = () => {
       }
     } catch (error) {
       console.log(error.res?.data || error.message);
-      alert("Please First Login");
-      navigate("/login");
+
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        setShowLoginPopup(true);
+      } else {
+        console.error("Order Failed:", error.message);
+      }
     }
   };
 
@@ -607,6 +615,73 @@ const CheckOut = () => {
           </div>
         </form>
       </div>
+
+      {/* Login Required Popup */}
+      {showLoginPopup && (
+        <div
+          onClick={() => setShowLoginPopup(false)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md px-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-7 sm:p-9 shadow-2xl shadow-black/50"
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setShowLoginPopup(false)}
+              className="absolute right-4 top-4 rounded-lg p-2 text-gray-500 hover:bg-white/5 hover:text-white transition"
+            >
+              <X size={20} />
+            </button>
+
+            {/* Icon */}
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full border border-[#D4AF62]/20 bg-[#D4AF62]/10">
+              <LockKeyhole size={34} className="text-[#D4AF62]" />
+            </div>
+
+            {/* Content */}
+            <div className="text-center">
+              <h2 className="text-2xl font-bold text-white">
+                Login <span className="text-[#D4AF62]">Required</span>
+              </h2>
+
+              <p className="mt-3 text-sm leading-6 text-gray-400">
+                You need to sign in to your ShopORA account before placing an
+                order. Login to continue with your purchase.
+              </p>
+            </div>
+
+            {/* Buttons */}
+            <div className="mt-8 space-y-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowLoginPopup(false);
+                  navigate("/login");
+                }}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D4AF62] py-3.5 font-semibold text-black transition hover:bg-[#c49b4d]"
+              >
+                Login Now
+                <ArrowRight size={18} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowLoginPopup(false)}
+                className="w-full rounded-xl border border-white/10 py-3.5 font-medium text-gray-400 transition hover:border-white/30 hover:text-white"
+              >
+                Continue Shopping
+              </button>
+            </div>
+
+            {/* Footer */}
+            <p className="mt-6 text-center text-xs text-gray-600">
+              Secure shopping experience with ShopORA.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
