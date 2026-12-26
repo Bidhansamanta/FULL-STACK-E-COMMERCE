@@ -25,30 +25,42 @@ const Coutomers = () => {
 
   const { user = [], setUser } = useContext(UserContext);
 
+
   // Active Customers
   const ActiveCoustomers = user.filter((item) => item.isActive === true);
 
   // Inactive Customers
   const inActiveCoustomers = user.filter((item) => item.isActive === false);
-  
-    // Delete User
-    const handleDeleteButton = async (userId) => {
-      const confirmDelete = window.confirm(
-        "Are you sure you want to delete this customer?",
-      );
-  
-      if (!confirmDelete) return;
-  
-      try {
-        await axios.delete(`${DELETE_URL}/${userId}`, {
-          withCredentials: true,
-        });
-  
-        setUser((prev) => prev.filter((item) => item._id !== userId));
-      } catch (error) {
-        console.log(error.response?.data || error.message);
-      }
-    };
+
+  // Check Admin Account
+  const isAdminAccount = (item) => item.role === "admin";
+
+  // Delete User
+  const handleDeleteButton = async (userId) => {
+    const selectedUser = user.find((item) => item._id === userId);
+
+    // Prevent deleting any Admin account
+    if (selectedUser?.role === "admin") {
+      alert("Admin accounts cannot be deleted.");
+      return;
+    }
+
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this customer?",
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      await axios.delete(`${DELETE_URL}/${userId}`, {
+        withCredentials: true,
+      });
+
+      setUser((prev) => prev.filter((item) => item._id !== userId));
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+    }
+  };
 
   // Search Customers
   const filterSearch = user.filter((item) => {
@@ -63,6 +75,12 @@ const Coutomers = () => {
 
   // Open Edit Modal
   const handleEditButton = (item) => {
+    // Prevent updating any Admin account
+    if (item.role === "admin") {
+      alert("Admin accounts cannot be updated.");
+      return;
+    }
+
     setSelectedUser(item);
 
     setUpdateData({
@@ -89,6 +107,14 @@ const Coutomers = () => {
     e.preventDefault();
 
     if (!selectedUser) return;
+
+    // Prevent updating any Admin account
+    if (selectedUser.role === "admin") {
+      alert("Admin accounts cannot be updated.");
+      setIsEditOpen(false);
+      setSelectedUser(null);
+      return;
+    }
 
     try {
       setLoading(true);
@@ -248,7 +274,13 @@ const Coutomers = () => {
                         {/* Edit Button */}
                         <button
                           onClick={() => handleEditButton(item)}
-                          className="p-2 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition"
+                          disabled={isAdminAccount(item)}
+                          title={
+                            isAdminAccount(item)
+                              ? "Admin accounts cannot be updated"
+                              : "Edit Customer"
+                          }
+                          className="p-2 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-blue-500/10"
                         >
                           <Pencil size={17} />
                         </button>
@@ -256,7 +288,13 @@ const Coutomers = () => {
                         {/* Delete Button */}
                         <button
                           onClick={() => handleDeleteButton(item._id)}
-                          className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition"
+                          disabled={isAdminAccount(item)}
+                          title={
+                            isAdminAccount(item)
+                              ? "Admin accounts cannot be deleted"
+                              : "Delete Customer"
+                          }
+                          className="p-2 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-red-500/10"
                         >
                           <Trash2 size={17} />
                         </button>

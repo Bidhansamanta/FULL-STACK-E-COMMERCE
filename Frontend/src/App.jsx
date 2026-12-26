@@ -32,6 +32,8 @@ import Customers from "./admin/pages/Customers";
 import Inventory from "./admin/pages/Inventory";
 import AddProduct from "./admin/pages/AddProduct";
 import AdminProfile from "./admin/pages/AdminProfile";
+import Privecy from "./pages/Privecy";
+import Conditions from "./pages/Conditions";
 
 const App = () => {
   return (
@@ -54,6 +56,8 @@ const App = () => {
         <Route path="/my-order" element={<MyOrder />} />
         <Route path="/checkout" element={<CheckOut />} />
         <Route path="/order-success/:orderId" element={<OrderSuccess />} />
+        <Route path="/privecy" element={<Privecy />} />
+        <Route path="/terms" element={<Conditions />} />
       </Route>
 
       {/* Admin Routes */}

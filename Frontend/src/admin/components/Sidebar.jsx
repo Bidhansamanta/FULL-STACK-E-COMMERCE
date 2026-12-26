@@ -30,8 +30,7 @@ const Sidebar = () => {
       await axios.get(URL, {
         withCredentials: true,
       });
-      alert("Logout Successfully");
-      navigate("/");
+      navigate("/login");
     } catch (error) {
       console.log(error.response?.data || error.message);
     }

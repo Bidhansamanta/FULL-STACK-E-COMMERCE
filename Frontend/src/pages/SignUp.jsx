@@ -1,6 +1,6 @@
 import { UserRound, Mail, Lock, UserPlus } from "lucide-react";
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const SignUp = () => {
@@ -9,6 +9,8 @@ const SignUp = () => {
     email: "",
     password: "",
   });
+
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -50,6 +52,10 @@ const SignUp = () => {
         email: "",
         password: "",
       });
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1000);
     } catch (error) {
       const message = error.response?.data?.message;
 

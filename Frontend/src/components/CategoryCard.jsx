@@ -93,6 +93,15 @@ const CategoryCard = () => {
         return (
           <div
             key={category.id}
+            onClick={() => onclickHandler(category.name)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onclickHandler(category.name);
+              }
+            }}
             className="
               group relative flex-none
               w-[75%] sm:w-[45%]
@@ -133,16 +142,13 @@ const CategoryCard = () => {
                 {category.description}
               </p>
 
-              <button
-                onClick={() => onclickHandler(category.name)}
-                className="flex items-center gap-2 text-[#D4AF62] text-xs sm:text-sm font-semibold"
-              >
+              <div className="flex items-center gap-2 text-[#D4AF62] text-xs sm:text-sm font-semibold">
                 Explore Collection
                 <ArrowRight
                   size={16}
                   className="group-hover:translate-x-2 transition-transform duration-300"
                 />
-              </button>
+              </div>
             </div>
           </div>
         );

@@ -29,7 +29,7 @@ const Footer = () => {
     { name: "My Orders", path: "/my-order" },
     { name: "Wishlist", path: "/wishlist" },
     { name: "Shopping Cart", path: "/cart" },
-    { name: "Privacy Policy", path: "/privacy-policy" },
+    { name: "Privacy Policy", path: "/privecy" },
     { name: "Terms & Conditions", path: "/terms" },
   ];
 
@@ -248,7 +248,7 @@ const Footer = () => {
 
             <div className="flex items-center gap-5 text-xs text-gray-500">
               <NavLink
-                to="/privacy-policy"
+                to="/privecy"
                 className="hover:text-[#D4AF62] transition"
               >
                 Privacy

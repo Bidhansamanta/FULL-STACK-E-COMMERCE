@@ -68,13 +68,15 @@ const ProductCard = ({ item }) => {
           type="button"
           onClick={handleWishlist}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AF62]/30 bg-[#080808] text-[#D4AF62] transition hover:bg-[#D4AF62] hover:text-black"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AF62]/30 bg-[#080808] text-[#D4AF62]"
         >
           <Heart
             size={16}
-            className={
-              isWishlisted ? "fill-[#D4AF62] text-[#D4AF62]" : "text-[#D4AF62]"
-            }
+            className={`rounded-full p-0.5 transition-colors duration-300 ${
+              isWishlisted
+                ? "fill-[#D4AF62] text-[#D4AF62]"
+                : "text-[#D4AF62] hover:fill-[#D4AF62] hover:text-black"
+            }`}
           />
         </button>
       </div>
