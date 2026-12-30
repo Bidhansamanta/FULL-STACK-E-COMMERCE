@@ -65,7 +65,7 @@ const Profile = () => {
       });
 
       setProfile(null);
-      navigate("/login", { replace: true });
+      navigate("/");
     } catch (error) {
       console.error("Logout Error:", error.response?.data || error.message);
     }
