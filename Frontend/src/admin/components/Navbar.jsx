@@ -23,7 +23,7 @@ const Navbar = () => {
       setProfile(null);
       setIsProfileOpen(false);
 
-      navigate("/login", { replace: true });
+      navigate("/");
     } catch (error) {
       console.error("Logout Error:", error.response?.data || error.message);
     }

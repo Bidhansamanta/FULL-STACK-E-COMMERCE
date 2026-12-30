@@ -98,7 +98,7 @@ const Header = () => {
       setIsProfileOpen(false);
       setIsMenuOpen(false);
 
-      navigate("/login", { replace: true });
+      navigate("/");
     } catch (error) {
       console.error("Logout Error:", error.response?.data || error.message);
     }

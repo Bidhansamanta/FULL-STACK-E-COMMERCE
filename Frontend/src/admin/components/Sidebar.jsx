@@ -30,7 +30,7 @@ const Sidebar = () => {
       await axios.get(URL, {
         withCredentials: true,
       });
-      navigate("/login");
+      navigate("/");
     } catch (error) {
       console.log(error.response?.data || error.message);
     }
