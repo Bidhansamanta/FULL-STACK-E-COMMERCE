@@ -34,6 +34,7 @@ import AddProduct from "./admin/pages/AddProduct";
 import AdminProfile from "./admin/pages/AdminProfile";
 import Privecy from "./pages/Privecy";
 import Conditions from "./pages/Conditions";
+import ResetPassword from "./pages/ResetPassword";
 
 const App = () => {
   return (
@@ -49,6 +50,10 @@ const App = () => {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<Login />} />
         <Route path="/forget-password" element={<ForgetPassword />} />
+        <Route
+          path="/reset-password/:refreshToken"
+          element={<ResetPassword />}
+        />
         <Route path="/contact" element={<Contact />} />
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/cart" element={<Cart />} />

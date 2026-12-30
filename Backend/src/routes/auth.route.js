@@ -1,13 +1,14 @@
 import { Router } from "express";
 import {
   deleteUser,
-  forgotPassword,
+  forgetPassword,
   getAllUser,
   getProfile,
   getUserById,
   loginUser,
   logoutUser,
   registerUser,
+  resetPassword,
   updateUser,
 } from "../controller/auth.controller.js";
 
@@ -27,6 +28,7 @@ router.route("/profile").get(verifyJWT, getProfile);
 router.route("/all-user/:userId").get(getUserById);
 router.route("/update-user/:userId").put(updateUser);
 router.route("/delete-user/:userId").delete(deleteUser);
-router.route("/forgot-password").post(forgotPassword);
+router.route("/forgot-password").post(forgetPassword);
+router.route("/reset-password/:refreshToken").post(resetPassword);
 
 export default router;

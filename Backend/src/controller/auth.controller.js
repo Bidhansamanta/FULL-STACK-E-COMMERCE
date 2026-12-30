@@ -6,6 +6,7 @@ import { hashPassword, comparePassword } from "../utils/userPassword.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import mongoose from "mongoose";
+import crypto from "crypto";
 
 // Register User
 const registerUser = asyncHandler(async (req, res) => {
@@ -244,8 +245,8 @@ const deleteUser = asyncHandler(async (req, res) => {
     );
 });
 
-// Forgot Password
-const forgotPassword = asyncHandler(async (req, res) => {
+// Forget Password
+const forgetPassword = asyncHandler(async (req, res) => {
   const { email } = req.body;
 
   // 1. Validate Email
@@ -293,7 +294,7 @@ const forgotPassword = asyncHandler(async (req, res) => {
       text: `
         Please use the following link to reset your password:
 
-        ${process.env.BASE_URL}/api/v1/user/reset-password/${unHashToken}
+        ${process.env.FORNTEND_URL}/reset-password/${unHashToken}
 
         This link will expire in 20 minutes.
 
@@ -323,6 +324,60 @@ const forgotPassword = asyncHandler(async (req, res) => {
   }
 });
 
+// Reset Password
+const resetPassword = asyncHandler(async (req, res) => {
+  const { refreshToken } = req.params;
+  const { password, confirmPassword } = req.body;
+
+  // 1. Validate Token
+  if (!refreshToken) {
+    throw new ApiError(400, "Sorry, the Token is either Invalid or expired");
+  }
+
+  // 2. Validate Password
+  if (!password || !confirmPassword) {
+    throw new ApiError(400, "All fields are required");
+  }
+
+  if (password !== confirmPassword) {
+    throw new ApiError(400, "Password and Confirm Password should be same");
+  }
+
+  // 3. Hash the Token received from URL
+  const hashToken = crypto
+    .createHash("sha256")
+    .update(refreshToken)
+    .digest("hex");
+
+  // 4. Find User using Hashed Token
+  const user = await User.findOne({
+    forgotPassword: hashToken,
+    forgotPasswordTokenExpiry: { $gt: Date.now() },
+  });
+
+  if (!user) {
+    throw new ApiError(
+      400,
+      "Sorry, user not found, the Token is either Invalid or expired",
+    );
+  }
+
+  // 5. Update Password
+  user.password = await hashPassword(password);
+
+  // 6. Clear Reset Password Token
+  user.forgotPassword = undefined;
+  user.forgotPasswordTokenExpiry = undefined;
+
+  // 7. Save Updated User
+  await user.save();
+
+  // 8. Send Response
+  return res
+    .status(200)
+    .json(new ApiResponse(200, null, "Password has been reset successfully"));
+});
+
 export {
   registerUser,
   loginUser,
@@ -332,5 +387,6 @@ export {
   getProfile,
   updateUser,
   deleteUser,
-  forgotPassword,
+  forgetPassword,
+  resetPassword,
 };
