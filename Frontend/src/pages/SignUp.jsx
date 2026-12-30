@@ -16,7 +16,7 @@ const SignUp = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const URL = "http://localhost:8000/api/v1/user/register-user";
+  const URL = `${import.meta.env.VITE_API_URL}/api/v1/user/register-user`;
 
   // Handle Input Changes
   const handleChange = (e) => {

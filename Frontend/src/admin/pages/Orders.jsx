@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { ClipLoader } from "react-spinners";
 
-const ORDER_URL = "http://localhost:8000/api/v1/order/all-orders";
+const ORDER_URL = `${import.meta.env.VITE_API_URL}/api/v1/order/all-orders`;
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);

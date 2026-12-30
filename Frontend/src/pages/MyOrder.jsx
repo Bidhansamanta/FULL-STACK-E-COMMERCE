@@ -15,7 +15,7 @@ import {
   CircleCheck,
 } from "lucide-react";
 
-const ORDER_URL = "http://localhost:8000/api/v1/order/my-orders";
+const ORDER_URL = `${import.meta.env.VITE_API_URL}/api/v1/order/my-orders`;
 
 const MyOrders = () => {
   const navigate = useNavigate();

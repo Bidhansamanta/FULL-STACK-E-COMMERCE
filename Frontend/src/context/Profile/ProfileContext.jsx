@@ -3,7 +3,7 @@ import axios from "axios";
 
 export const ProfileContext = createContext();
 
-const PROFILE_URL = "http://localhost:8000/api/v1/user/profile";
+const PROFILE_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/profile`;
 
 function ProfileContextProvider({ children }) {
   const [profile, setProfile] = useState(null);

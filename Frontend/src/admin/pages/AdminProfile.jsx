@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -34,7 +33,6 @@ const AdminProfile = () => {
   return (
     <section className="min-h-screen bg-[#080808] px-4 py-8 text-white sm:px-8">
       <div className="mx-auto max-w-5xl">
-
         <button
           onClick={() => navigate("/admin")}
           className="mb-8 flex items-center gap-2 rounded-lg border border-[#D4AF62]/40 px-5 py-3 text-sm font-medium text-[#D4AF62] transition hover:bg-[#D4AF62] hover:text-black"

@@ -10,7 +10,6 @@ import {
   Eye,
   Tag,
   Boxes,
-  
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import axios from "axios";
@@ -19,8 +18,9 @@ import HeaderText from "../components/HeaderText";
 import TableHead from "../components/TableHead";
 import SearchInput from "../components/SearchInput";
 
-const DELETE_URL = "http://localhost:8000/api/v1/product/delete-product";
-const UPDATE_URL = "http://localhost:8000/api/v1/product/update-product";
+const DELETE_URL = `${import.meta.env.VITE_API_URL}/api/v1/product/delete-product`;
+
+const UPDATE_URL = `${import.meta.env.VITE_API_URL}/api/v1/product/update-product`;
 
 const Products = () => {
   const { product = [], setProduct } = useContext(ProductContext);
@@ -135,8 +135,10 @@ const Products = () => {
       item.title?.toLowerCase().includes(search) ||
       item.sku?.toLowerCase().includes(search) ||
       item.category?.toLowerCase().includes(search) ||
-      String(item._id || "").toLowerCase().includes(search)
-    )
+      String(item._id || "")
+        .toLowerCase()
+        .includes(search)
+    );
   });
 
   const productHeadColumns = [

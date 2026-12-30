@@ -21,7 +21,7 @@ import { CartContext } from "../context/Cart/CartContext";
 import { WishlistContext } from "../context/Wishlist/WishlistContext";
 import { ProfileContext } from "../context/Profile/ProfileContext";
 
-const LOGOUT_URL = "http://localhost:8000/api/v1/user/logout-user";
+const LOGOUT_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/logout-user`;
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

@@ -56,7 +56,7 @@ const Profile = () => {
   const userName = profile.userName || profile.fullName || "Customer";
   const initial = userName.charAt(0).toUpperCase();
 
-  const Logout_URL = "http://localhost:8000/api/v1/user/logout-user";
+ const Logout_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/logout-user`;
 
   const onClickHandler = async () => {
     try {

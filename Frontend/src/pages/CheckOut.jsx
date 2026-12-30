@@ -91,7 +91,7 @@ const CheckOut = () => {
   };
 
   // Place order
-  const ORDER_URL = "http://localhost:8000/api/v1/order/create-order";
+  const ORDER_URL = `${import.meta.env.VITE_API_URL}/api/v1/order/create-order`;
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();

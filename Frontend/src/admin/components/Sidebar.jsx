@@ -25,7 +25,7 @@ const Sidebar = () => {
 
   const onClickHandler = async () => {
     try {
-      const URL = "http://localhost:8000/api/v1/user/logout-user";
+      const URL = `${import.meta.env.VITE_API_URL}/api/v1/user/logout-user`;
 
       await axios.get(URL, {
         withCredentials: true,

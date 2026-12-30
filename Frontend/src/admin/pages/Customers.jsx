@@ -8,8 +8,9 @@ import SearchInput from "../components/SearchInput";
 import { UserContext } from "../../context/User/UserContext";
 import axios from "axios";
 
-const DELETE_URL = "http://localhost:8000/api/v1/user/delete-user";
-const UPDATE_URL = "http://localhost:8000/api/v1/user/update-user";
+const DELETE_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/delete-user`;
+
+const UPDATE_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/update-user`;
 
 const Coutomers = () => {
   const [searchTerm, setSearchTerm] = useState("");

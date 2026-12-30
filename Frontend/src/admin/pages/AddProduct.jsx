@@ -22,7 +22,7 @@ const AddProduct = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const API_URL = "http://localhost:8000/api/v1/product/create-product";
+  const API_URL = `${import.meta.env.VITE_API_URL}/api/v1/product/create-product`;
 
   const handlesubmit = async (e) => {
     e.preventDefault();

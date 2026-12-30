@@ -4,7 +4,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ProfileContext } from "../../context/Profile/ProfileContext";
 
-const LOGOUT_URL = "http://localhost:8000/api/v1/user/logout-user";
+const LOGOUT_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/logout-user`;
 
 const Navbar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);

@@ -3,7 +3,7 @@ import axios from "axios";
 
 export const ProductContext = createContext();
 
-const URL = "http://localhost:8000/api/v1/product/all-products";
+const URL = `${import.meta.env.VITE_API_URL}/api/v1/product/all-products`;
 
 export function ProductContextProvider({ children }) {
   const [product, setProduct] = useState([]);
