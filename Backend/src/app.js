@@ -40,6 +40,13 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "ShopORA Backend is Running Successfully",
+  });
+});
+
 // Auth User Route
 app.use("/api/v1/user", userRouter);
 
