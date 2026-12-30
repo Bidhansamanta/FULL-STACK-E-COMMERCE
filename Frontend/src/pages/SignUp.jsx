@@ -1,9 +1,9 @@
-import { UserRound, Mail, Lock, UserPlus } from "lucide-react";
+import { UserRound, Mail, Lock, UserPlus, X } from "lucide-react";
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const SignUp = () => {
+const SignUp = ({ isOpen, onClose }) => {
   const [userInfo, setUserInfo] = useState({
     userName: "",
     email: "",
@@ -18,7 +18,6 @@ const SignUp = () => {
 
   const URL = `${import.meta.env.VITE_API_URL}/api/v1/user/register-user`;
 
-  // Handle Input Changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -28,7 +27,6 @@ const SignUp = () => {
     }));
   };
 
-  // Handle Form Submission
   const onsubmitHandler = async (e) => {
     e.preventDefault();
 
@@ -54,6 +52,7 @@ const SignUp = () => {
       });
 
       setTimeout(() => {
+        onClose();
         navigate("/login");
       }, 1000);
     } catch (error) {
@@ -71,11 +70,28 @@ const SignUp = () => {
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <section className="min-h-screen bg-[#080808] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center px-4 py-6"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black"
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute right-4 top-4 p-2 text-gray-400 hover:text-[#D4AF62] transition"
+        >
+          <X size={21} />
+        </button>
+
         {/* Heading */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 mt-3">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#D4AF62]/10 text-[#D4AF62]">
             <UserPlus size={28} />
           </div>
@@ -153,13 +169,13 @@ const SignUp = () => {
             </div>
           </div>
 
-          {/* Error Message */}
+          {/* Error */}
           {error && <p className="text-sm text-red-500">{error}</p>}
 
-          {/* Success Message */}
+          {/* Success */}
           {success && <p className="text-sm text-green-500">{success}</p>}
 
-          {/* Submit Button */}
+          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
@@ -172,15 +188,19 @@ const SignUp = () => {
         {/* Login Link */}
         <p className="mt-7 text-center text-sm text-gray-400">
           Already have an account?{" "}
-          <NavLink
-            to="/login"
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              navigate("/login");
+            }}
             className="font-semibold text-[#D4AF62] hover:text-[#c49b4d]"
           >
             Sign In
-          </NavLink>
+          </button>
         </p>
       </div>
-    </section>
+    </div>
   );
 };
 

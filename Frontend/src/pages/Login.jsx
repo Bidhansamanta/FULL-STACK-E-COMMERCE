@@ -1,9 +1,9 @@
-import { Mail, Lock, LogIn, ShoppingBag } from "lucide-react";
+import { Mail, Lock, LogIn, ShoppingBag, X } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { useState } from "react";
 
-const Login = () => {
+const Login = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
 
   const [userInfo, setUserInfo] = useState({
@@ -15,10 +15,8 @@ const Login = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // Production API URL
   const URL = `${import.meta.env.VITE_API_URL}/api/v1/user/login-user`;
 
-  // Handle Input Change
   const handleOnchange = (e) => {
     const { name, value } = e.target;
 
@@ -28,7 +26,6 @@ const Login = () => {
     }));
   };
 
-  // Handle Login Submit
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -48,16 +45,16 @@ const Login = () => {
         password: "",
       });
 
-      // Get logged-in user information
       const loggedInUser = res.data.message?.userInfo;
 
-      // Redirect after successful login
       setTimeout(() => {
         if (loggedInUser?.role === "admin") {
           navigate("/admin");
         } else {
           navigate("/");
         }
+
+        onClose();
       }, 1000);
     } catch (error) {
       console.log("Login Error:", error);
@@ -72,11 +69,28 @@ const Login = () => {
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <section className="min-h-screen bg-[#080808] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center px-4 py-6"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black"
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute right-4 top-4 p-2 text-gray-400 hover:text-[#D4AF62] transition"
+        >
+          <X size={21} />
+        </button>
+
         {/* Logo & Heading */}
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 mt-3">
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#D4AF62]/10 text-[#D4AF62]">
             <ShoppingBag size={28} />
           </div>
@@ -138,20 +152,21 @@ const Login = () => {
           <div className="flex justify-end text-sm">
             <NavLink
               to="/forget-password"
+              onClick={onClose}
               className="text-[#D4AF62] hover:text-[#c49b4d]"
             >
               Forgot Password?
             </NavLink>
           </div>
 
-          {/* Error Message */}
+          {/* Error */}
           {error && (
             <p className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-400">
               {error}
             </p>
           )}
 
-          {/* Success Message */}
+          {/* Success */}
           {success && (
             <p className="rounded-lg bg-green-500/10 px-3 py-2 text-sm text-green-400">
               {success}
@@ -169,18 +184,19 @@ const Login = () => {
           </button>
         </form>
 
-        {/* Sign Up Link */}
+        {/* Sign Up */}
         <p className="mt-7 text-center text-sm text-gray-400">
           Don't have an account?{" "}
           <NavLink
             to="/signup"
-            className="cursor-pointer font-semibold text-[#D4AF62] hover:text-[#c49b4d]"
+            onClick={onClose}
+            className="font-semibold text-[#D4AF62] hover:text-[#c49b4d]"
           >
             Create Account
           </NavLink>
         </p>
       </div>
-    </section>
+    </div>
   );
 };
 
