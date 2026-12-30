@@ -25,21 +25,20 @@ const PORT = process.env.PORT || 8005;
 
 app.disable("x-powered-by");
 
-app.use(
-  express.urlencoded({
-    extended: true,
-  }),
-);
+// CORS Configuration
 app.use(
   cors({
-    origin: "https://shopora-e-commerce-bidhansamanta.netlify.app/",
+    origin: process.env.FRONTEND_URL,
     credentials: true,
-    methods: ["GET", "POST", "PUT", "UPDATE", "DELETE"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   }),
 );
+
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
 
+// Backend Health Check
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -56,7 +55,7 @@ app.use("/api/v1/product", productRouter);
 // Order Route
 app.use("/api/v1/order", orderRouter);
 
-// Data Base Call
+// Database Connection
 connectDB();
 
 app.listen(PORT, () => {
