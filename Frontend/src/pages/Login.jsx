@@ -15,7 +15,8 @@ const Login = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const URL = "http://localhost:8000/api/v1/user/login-user";
+  // Production API URL
+  const URL = `${import.meta.env.VITE_API_URL}/api/v1/user/login-user`;
 
   // Handle Input Change
   const handleOnchange = (e) => {
@@ -40,18 +41,19 @@ const Login = () => {
         withCredentials: true,
       });
 
-      setSuccess(res.data.data || "Login successful!");
+      setSuccess("Login successful!");
 
       setUserInfo({
         email: "",
         password: "",
       });
 
+      // Get logged-in user information
       const loggedInUser = res.data.message?.userInfo;
 
       // Redirect after successful login
       setTimeout(() => {
-        if (loggedInUser.role === "admin") {
+        if (loggedInUser?.role === "admin") {
           navigate("/admin");
         } else {
           navigate("/");
