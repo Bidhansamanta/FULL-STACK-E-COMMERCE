@@ -28,7 +28,7 @@ app.disable("x-powered-by");
 // CORS Configuration
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL,
+    origin: process.env.FORNTEND_URL,
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   }),
