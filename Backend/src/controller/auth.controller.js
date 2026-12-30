@@ -136,9 +136,7 @@ const getAllUser = asyncHandler(async (req, res) => {
 
   // Send response
   return res.status(200).json(
-    new ApiResponse(200, "All Users Fetched Successfully", {
-      users: allUser,
-    }),
+    new ApiResponse(200,allUser, "All Users Fetched Successfully"),
   );
 });
 
@@ -157,9 +155,7 @@ const getUserById = asyncHandler(async (req, res) => {
   }
 
   return res.status(200).json(
-    new ApiResponse(200, "User Fetched Successfully", {
-      user,
-    }),
+    new ApiResponse(200,user, "User Fetched Successfully"),
   );
 });
 
@@ -204,7 +200,7 @@ const updateUser = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(
-      new ApiResponse(200, "User Updated Successfully", { user: updatedUser }),
+      new ApiResponse(200,{ user: updatedUser }, "User Updated Successfully"),
     );
 });
 
@@ -241,7 +237,7 @@ const deleteUser = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(
-      new ApiResponse(200, "User Deleted Successfully", { user: userInfo }),
+      new ApiResponse(200, { user: userInfo },"User Deleted Successfully"),
     );
 });
 
