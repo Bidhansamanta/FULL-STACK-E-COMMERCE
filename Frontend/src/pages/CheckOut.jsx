@@ -124,15 +124,6 @@ const CheckOut = () => {
           image: item.image,
           product: item._id,
         })),
-
-        // paymentInfo: {
-        //   id: "COD",
-        //   status: "Pending",
-        //   itemPrice: subtotal,
-        //   taxPrice: 0,
-        //   shippingPrice: shippingCharge,
-        //   totolPrice: total,
-        // },
       };
 
       const res = await axios.post(ORDER_URL, orderData, {
@@ -470,62 +461,6 @@ const CheckOut = () => {
 
                       <p className="text-xs text-gray-500 mt-1">
                         Pay when your order arrives
-                      </p>
-                    </div>
-                  </label>
-
-                  {/* UPI */}
-                  <label
-                    className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition ${
-                      paymentMethod === "upi"
-                        ? "border-[#D4AF62] bg-[#D4AF62]/5"
-                        : "border-white/10 hover:border-white/30"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="upi"
-                      checked={paymentMethod === "upi"}
-                      onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="accent-[#D4AF62]"
-                    />
-
-                    <CreditCard className="text-[#D4AF62]" />
-
-                    <div>
-                      <h3 className="font-medium">UPI Payment</h3>
-
-                      <p className="text-xs text-gray-500 mt-1">
-                        Google Pay, PhonePe, Paytm
-                      </p>
-                    </div>
-                  </label>
-
-                  {/* Card */}
-                  <label
-                    className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition ${
-                      paymentMethod === "card"
-                        ? "border-[#D4AF62] bg-[#D4AF62]/5"
-                        : "border-white/10 hover:border-white/30"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="payment"
-                      value="card"
-                      checked={paymentMethod === "card"}
-                      onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="accent-[#D4AF62]"
-                    />
-
-                    <CreditCard className="text-[#D4AF62]" />
-
-                    <div>
-                      <h3 className="font-medium">Credit / Debit Card</h3>
-
-                      <p className="text-xs text-gray-500 mt-1">
-                        Pay securely using your card
                       </p>
                     </div>
                   </label>

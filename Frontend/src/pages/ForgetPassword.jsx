@@ -42,7 +42,7 @@ const ForgetPassword = () => {
 
           {/* Reset Button */}
           <button
-            type="button"
+            type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF62] py-3.5 font-semibold text-black transition duration-300 hover:bg-[#c49b4d]"
           >
             <LockKeyhole size={18} />

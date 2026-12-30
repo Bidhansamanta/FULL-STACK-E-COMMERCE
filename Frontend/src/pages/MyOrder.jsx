@@ -41,7 +41,7 @@ const MyOrders = () => {
 
       setError(
         err.response?.data?.message ||
-          "Unable to fetch your orders. Please try again."
+          "Unable to fetch your orders. Please try again.",
       );
     } finally {
       setLoading(false);
@@ -95,9 +95,7 @@ const MyOrders = () => {
         <div className="text-center">
           <ClipLoader color="#c6a15b" size={40} speedMultiplier={0.8} />
 
-          <p className="text-gray-400 mt-4">
-            Loading your orders...
-          </p>
+          <p className="text-gray-400 mt-4">Loading your orders...</p>
         </div>
       </div>
     );
@@ -116,9 +114,7 @@ const MyOrders = () => {
             Something Went Wrong
           </h2>
 
-          <p className="text-red-400 mb-6 text-sm">
-            {error}
-          </p>
+          <p className="text-red-400 mb-6 text-sm">{error}</p>
 
           <button
             onClick={fetchMyOrders}
@@ -142,10 +138,8 @@ const MyOrders = () => {
   return (
     <div className="min-h-screen bg-[#090909] text-white px-4 sm:px-8 lg:px-16 py-8 sm:py-12">
       <div className="max-w-6xl mx-auto">
-
         {/* Top Navigation */}
         <div className="flex items-center justify-between mb-8">
-
           <button
             onClick={() => navigate("/profile")}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#c6a15b]/40 text-[#c6a15b] text-sm font-medium hover:bg-[#c6a15b] hover:text-black transition duration-300 group"
@@ -184,9 +178,7 @@ const MyOrders = () => {
         {/* Order Count */}
         <div className="mb-8 border border-white/10 bg-[#111] rounded-xl p-5 flex items-center justify-between">
           <div>
-            <p className="text-gray-400 text-sm">
-              Total Orders
-            </p>
+            <p className="text-gray-400 text-sm">Total Orders</p>
 
             <h2 className="text-3xl font-semibold text-[#c6a15b] mt-1">
               {orders.length}
@@ -201,14 +193,11 @@ const MyOrders = () => {
         {/* Empty State */}
         {orders.length === 0 ? (
           <div className="border border-white/10 bg-[#111] rounded-2xl py-20 px-5 text-center">
-
             <div className="w-20 h-20 mx-auto mb-5 rounded-full bg-[#c6a15b]/10 flex items-center justify-center text-[#c6a15b]">
               <ShoppingBag size={35} />
             </div>
 
-            <h2 className="text-xl font-semibold mb-2">
-              No Orders Yet
-            </h2>
+            <h2 className="text-xl font-semibold mb-2">No Orders Yet</h2>
 
             <p className="text-gray-400 mb-7 text-sm">
               You haven't placed any orders yet. Start exploring our collection.
@@ -223,10 +212,8 @@ const MyOrders = () => {
             </NavLink>
           </div>
         ) : (
-
           /* Orders List */
           <div className="space-y-7">
-
             {orders.map((order) => {
               const items = order.orderItem || order.orderItems || [];
 
@@ -235,10 +222,8 @@ const MyOrders = () => {
                   key={order._id}
                   className="border border-white/10 bg-[#111] rounded-2xl overflow-hidden hover:border-[#c6a15b]/30 transition duration-300"
                 >
-
                   {/* Order Header */}
                   <div className="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-
                     <div>
                       <p className="text-gray-500 text-xs uppercase tracking-wider flex items-center gap-2">
                         <Receipt size={14} />
@@ -256,10 +241,9 @@ const MyOrders = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3">
-
                       <span
                         className={`px-4 py-2 rounded-full text-xs border font-medium ${getStatusStyle(
-                          order.orderStatus
+                          order.orderStatus,
                         )}`}
                       >
                         {order.orderStatus || "Processing"}
@@ -273,13 +257,11 @@ const MyOrders = () => {
 
                   {/* Products */}
                   <div className="p-5 sm:p-6 space-y-5">
-
                     {items.map((item, index) => (
                       <div
                         key={item._id || item.product || index}
                         className="flex gap-4 items-center"
                       >
-
                         {/* Product Image */}
                         <div className="w-20 h-20 shrink-0 bg-[#1c1c1c] rounded-xl overflow-hidden">
                           <img
@@ -306,25 +288,21 @@ const MyOrders = () => {
 
                         {/* Subtotal */}
                         <div className="text-right">
-                          <p className="text-gray-400 text-xs">
-                            Subtotal
-                          </p>
+                          <p className="text-gray-400 text-xs">Subtotal</p>
 
                           <p className="font-semibold mt-1">
                             {formatPrice(
                               Number(item.price || 0) *
-                              Number(item.quantity || 0)
+                                Number(item.quantity || 0),
                             )}
                           </p>
                         </div>
                       </div>
                     ))}
-
                   </div>
 
                   {/* Order Footer */}
                   <div className="px-5 sm:px-6 py-4 bg-[#171717] border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-5">
-
                     <div>
                       <p className="text-gray-500 text-xs uppercase flex items-center gap-2">
                         <CreditCard size={14} />
@@ -350,16 +328,12 @@ const MyOrders = () => {
                           "Pending"}
                       </p>
                     </div>
-
                   </div>
-
                 </div>
               );
             })}
-
           </div>
         )}
-
       </div>
     </div>
   );
