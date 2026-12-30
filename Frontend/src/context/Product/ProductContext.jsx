@@ -19,8 +19,6 @@ export function ProductContextProvider({ children }) {
         withCredentials: true,
       });
 
-      console.log("Product API Response:", res.data.data);
-
       setProduct(res.data.data);
     } catch (error) {
       setError(error.response?.data?.message || error.message);
