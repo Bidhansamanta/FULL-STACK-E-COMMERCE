@@ -8,7 +8,7 @@ export function UserContextProvider({ children }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-const AUTH_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/all-user`;
+  const AUTH_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/all-user`;
 
   async function getApiData() {
     try {
@@ -19,7 +19,7 @@ const AUTH_URL = `${import.meta.env.VITE_API_URL}/api/v1/user/all-user`;
         withCredentials: true,
       });
 
-      setUser(res.data.message.users);
+      setUser(res.data.data);
     } catch (error) {
       setError(error.response?.data?.message || error.message);
     } finally {
