@@ -52,13 +52,13 @@ const Dashboard = () => {
       ]);
 
       setUsers(
-        Array.isArray(userRes.data.message.users)
-          ? userRes.data.message.users
+        Array.isArray(userRes.data.data)
+          ? userRes.data.data
           : [],
       );
 
       setProducts(
-        Array.isArray(productRes.data.message) ? productRes.data.message : [],
+        Array.isArray(productRes.data.data) ? productRes.data.data : [],
       );
 
       setOrders(Array.isArray(orderRes.data.data) ? orderRes.data.data : []);

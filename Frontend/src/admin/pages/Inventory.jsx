@@ -31,7 +31,7 @@ const Inventory = () => {
 
       const res = await axios.get(`${API}/product/all-products`);
 
-      setProducts(Array.isArray(res.data.message) ? res.data.message : []);
+      setProducts(Array.isArray(res.data.data) ? res.data.data : []);
     } catch (error) {
       console.log("Product Error:", error);
     } finally {
