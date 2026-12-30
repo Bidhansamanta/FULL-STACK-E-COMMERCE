@@ -32,7 +32,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: process.env.FORNTEND_URL,
+    origin: "https://shopora-e-commerce-bidhansamanta.netlify.app/",
     credentials: true,
     methods: ["GET", "POST", "PUT", "UPDATE", "DELETE"],
   }),

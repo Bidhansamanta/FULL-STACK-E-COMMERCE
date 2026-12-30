@@ -91,10 +91,9 @@ const loginUser = asyncHandler(async (req, res) => {
   // 6. Cookie options
   const options = {
     httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    secure: true,
+    sameSite: "none",
   };
-
   // 7. Remove sensitive fields
   const loggedInUser = await User.findById(userInfo._id).select(
     "-password -refreshToken",
@@ -122,6 +121,7 @@ const logoutUser = asyncHandler(async (req, res) => {
   const options = {
     httpOnly: true,
     secure: true,
+    sameSite: "none",
   };
 
   return res
