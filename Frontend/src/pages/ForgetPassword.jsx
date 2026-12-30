@@ -1,22 +1,33 @@
 import {
   Mail,
   LockKeyhole,
-  ArrowLeft,
   KeyRound,
   LoaderCircle,
   CheckCircle2,
   AlertCircle,
+  X,
+  ArrowLeft,
 } from "lucide-react";
 
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 
-const ForgetPassword = () => {
+const ForgetPassword = ({ isOpen = true, onClose }) => {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+
+  const handleClose = () => {
+    if (onClose) {
+      onClose();
+    } else {
+      navigate("/login");
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -55,9 +66,27 @@ const ForgetPassword = () => {
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <section className="min-h-screen bg-[#080808] flex items-center justify-center px-4 pt-4 pb-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black">
+    <div
+      onClick={handleClose}
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md px-4 py-6 overflow-y-auto"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black/50"
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={handleClose}
+          className="absolute right-4 top-4 rounded-lg p-2 text-gray-500 hover:bg-white/5 hover:text-white transition"
+          aria-label="Close popup"
+        >
+          <X size={20} />
+        </button>
+
         {/* Heading */}
         <div className="text-center mb-8">
           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#D4AF62]/10 text-[#D4AF62]">
@@ -81,6 +110,7 @@ const ForgetPassword = () => {
               size={20}
               className="mt-0.5 shrink-0 text-green-500"
             />
+
             <p className="text-sm leading-6 text-green-400">{success}</p>
           </div>
         )}
@@ -89,6 +119,7 @@ const ForgetPassword = () => {
         {error && (
           <div className="mb-5 flex items-start gap-3 rounded-lg border border-red-500/20 bg-red-500/10 p-4">
             <AlertCircle size={20} className="mt-0.5 shrink-0 text-red-500" />
+
             <p className="text-sm leading-6 text-red-400">{error}</p>
           </div>
         )}
@@ -141,16 +172,17 @@ const ForgetPassword = () => {
 
         {/* Back to Login */}
         <div className="mt-8 text-center">
-          <NavLink
-            to="/login"
+          <button
+            type="button"
+            onClick={() => navigate("/login")}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#D4AF62] transition hover:text-[#c49b4d]"
           >
             <ArrowLeft size={16} />
             Back to Login
-          </NavLink>
+          </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

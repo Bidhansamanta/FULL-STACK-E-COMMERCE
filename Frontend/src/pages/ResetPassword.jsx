@@ -7,13 +7,14 @@ import {
   LoaderCircle,
   CheckCircle2,
   AlertCircle,
+  X,
 } from "lucide-react";
 
 import { useState } from "react";
-import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
-const ResetPassword = () => {
+const ResetPassword = ({ isOpen = true, onClose }) => {
   const navigate = useNavigate();
   const { refreshToken } = useParams();
 
@@ -26,6 +27,14 @@ const ResetPassword = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+
+  const handleClose = () => {
+    if (onClose) {
+      onClose();
+    } else {
+      navigate("/login");
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -84,9 +93,27 @@ const ResetPassword = () => {
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <section className="min-h-screen bg-[#080808] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black">
+    <div
+      onClick={handleClose}
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md px-4 py-6 overflow-y-auto"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md rounded-2xl border border-[#D4AF62]/20 bg-[#111111] p-6 sm:p-9 shadow-2xl shadow-black/50"
+      >
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={handleClose}
+          className="absolute right-4 top-4 rounded-lg p-2 text-gray-500 hover:bg-white/5 hover:text-white transition"
+          aria-label="Close popup"
+        >
+          <X size={20} />
+        </button>
+
         {/* Heading */}
         <div className="text-center mb-8">
           <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#D4AF62]/10 text-[#D4AF62]">
@@ -214,16 +241,17 @@ const ResetPassword = () => {
 
         {/* Back to Login */}
         <div className="mt-8 text-center">
-          <NavLink
-            to="/login"
+          <button
+            type="button"
+            onClick={() => navigate("/login")}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#D4AF62] transition hover:text-[#c49b4d]"
           >
             <ArrowLeft size={16} />
             Back to Login
-          </NavLink>
+          </button>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

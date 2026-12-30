@@ -152,7 +152,6 @@ const Login = ({ isOpen, onClose }) => {
           <div className="flex justify-end text-sm">
             <NavLink
               to="/forget-password"
-              onClick={onClose}
               className="text-[#D4AF62] hover:text-[#c49b4d]"
             >
               Forgot Password?
