@@ -48,7 +48,7 @@ const App = () => {
         <Route path="/categories" element={<Categories />} />
         <Route path="/about" element={<About />} />
         <Route path="/signup" element={<SignUp />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login isOpen={true} onClose={() => {}} />} />
         <Route path="/forget-password" element={<ForgetPassword />} />
         <Route
           path="/reset-password/:refreshToken"

@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
+
 import {
   ArrowLeft,
   MapPin,
@@ -14,16 +15,21 @@ import {
   LockKeyhole,
   X,
   ArrowRight,
+  Loader2,
 } from "lucide-react";
 
 import { CartContext } from "../context/Cart/CartContext";
 
+const ORDER_URL = `${import.meta.env.VITE_API_URL}/api/v1/order/create-order`;
+
 const CheckOut = () => {
   const navigate = useNavigate();
-  const { cartItems, setCartItems } = useContext(CartContext);
+
+  const { cartItems = [], setCartItems } = useContext(CartContext);
 
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [showLoginPopup, setShowLoginPopup] = useState(false);
+  const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
   // Load previously saved address
   const [formData, setFormData] = useState(() => {
@@ -57,6 +63,7 @@ const CheckOut = () => {
     return !localStorage.getItem("shippingAddress");
   });
 
+  // Price Calculation
   const subtotal = cartItems.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
@@ -65,7 +72,7 @@ const CheckOut = () => {
   const shippingCharge = subtotal >= 2000 ? 0 : 99;
   const total = subtotal + shippingCharge;
 
-  // Handle input changes
+  // Handle Input Changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -75,8 +82,28 @@ const CheckOut = () => {
     }));
   };
 
-  // Save address
+  // Save Address
   const handleSaveAddress = () => {
+    const requiredFields = [
+      "fullName",
+      "email",
+      "phone",
+      "address",
+      "city",
+      "state",
+      "country",
+      "pinCode",
+    ];
+
+    const isValid = requiredFields.every((field) =>
+      String(formData[field] || "").trim(),
+    );
+
+    if (!isValid) {
+      alert("Please fill in all shipping details.");
+      return;
+    }
+
     localStorage.setItem("shippingAddress", JSON.stringify(formData));
 
     setIsAddressSaved(true);
@@ -85,19 +112,19 @@ const CheckOut = () => {
     alert("Address saved successfully!");
   };
 
-  // Edit saved address
+  // Edit Saved Address
   const handleEditAddress = () => {
     setIsEditingAddress(true);
   };
 
-  // Place order
-  const ORDER_URL = `${import.meta.env.VITE_API_URL}/api/v1/order/create-order`;
-
+  // Place Order
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
 
+    if (isPlacingOrder) return;
+
     if (!cartItems.length) {
-      alert("Your cart is empty");
+      alert("Your cart is empty.");
       return;
     }
 
@@ -107,6 +134,8 @@ const CheckOut = () => {
     }
 
     try {
+      setIsPlacingOrder(true);
+
       const orderData = {
         shippingInfo: {
           address: formData.address,
@@ -138,17 +167,22 @@ const CheckOut = () => {
         navigate(`/order-success/${orderId}`);
       }
     } catch (error) {
-      console.log(error.res?.data || error.message);
+      console.error("Order Failed:", error.response?.data || error.message);
 
       if (error.response?.status === 401 || error.response?.status === 403) {
         setShowLoginPopup(true);
       } else {
-        console.error("Order Failed:", error.message);
+        alert(
+          error.response?.data?.message ||
+            "Something went wrong. Please try again.",
+        );
       }
+    } finally {
+      setIsPlacingOrder(false);
     }
   };
 
-  // Empty cart
+  // Empty Cart
   if (!cartItems.length) {
     return (
       <div className="min-h-screen bg-[#080808] text-white flex flex-col items-center justify-center px-4">
@@ -215,7 +249,6 @@ const CheckOut = () => {
                     </div>
                   </div>
 
-                  {/* Change Address Button */}
                   {isAddressSaved && !isEditingAddress && (
                     <button
                       type="button"
@@ -228,7 +261,7 @@ const CheckOut = () => {
                   )}
                 </div>
 
-                {/* Saved Address View */}
+                {/* Saved Address */}
                 {isAddressSaved && !isEditingAddress ? (
                   <div className="bg-[#080808] border border-white/10 rounded-xl p-5">
                     <div className="flex items-center gap-2 text-green-500 mb-4">
@@ -328,48 +361,30 @@ const CheckOut = () => {
                           Select Country
                         </option>
 
-                        <option value="India" className="bg-[#111111]">
-                          India
-                        </option>
-
-                        <option value="United States" className="bg-[#111111]">
-                          United States
-                        </option>
-
-                        <option value="United Kingdom" className="bg-[#111111]">
-                          United Kingdom
-                        </option>
-
-                        <option value="Canada" className="bg-[#111111]">
-                          Canada
-                        </option>
-
-                        <option value="Australia" className="bg-[#111111]">
-                          Australia
-                        </option>
-
-                        <option value="Germany" className="bg-[#111111]">
-                          Germany
-                        </option>
-
-                        <option value="France" className="bg-[#111111]">
-                          France
-                        </option>
-
-                        <option value="Japan" className="bg-[#111111]">
-                          Japan
-                        </option>
-
-                        <option value="Bangladesh" className="bg-[#111111]">
-                          Bangladesh
-                        </option>
-
-                        <option value="Nepal" className="bg-[#111111]">
-                          Nepal
-                        </option>
+                        {[
+                          "India",
+                          "United States",
+                          "United Kingdom",
+                          "Canada",
+                          "Australia",
+                          "Germany",
+                          "France",
+                          "Japan",
+                          "Bangladesh",
+                          "Nepal",
+                        ].map((country) => (
+                          <option
+                            key={country}
+                            value={country}
+                            className="bg-[#111111]"
+                          >
+                            {country}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
+                    {/* Full Address */}
                     <div className="sm:col-span-2">
                       <label className="block text-sm text-gray-400 mb-2">
                         Full Address
@@ -437,7 +452,6 @@ const CheckOut = () => {
                 </div>
 
                 <div className="space-y-4">
-                  {/* COD */}
                   <label
                     className={`flex items-center gap-4 p-4 rounded-xl border cursor-pointer transition ${
                       paymentMethod === "cod"
@@ -527,13 +541,25 @@ const CheckOut = () => {
                   </div>
                 </div>
 
+                {/* Place Order Button */}
                 <button
                   type="submit"
-                  disabled={!isAddressSaved || isEditingAddress}
+                  disabled={
+                    !isAddressSaved || isEditingAddress || isPlacingOrder
+                  }
                   className="w-full mt-7 bg-[#D4AF62] hover:bg-[#c49b4d] disabled:opacity-40 disabled:cursor-not-allowed text-black font-semibold py-4 rounded-xl transition flex items-center justify-center gap-2"
                 >
-                  <ShoppingBag size={19} />
-                  Place Order
+                  {isPlacingOrder ? (
+                    <>
+                      <Loader2 size={19} className="animate-spin" />
+                      Placing Order...
+                    </>
+                  ) : (
+                    <>
+                      <ShoppingBag size={19} />
+                      Place Order
+                    </>
+                  )}
                 </button>
 
                 <div className="flex items-center justify-center gap-2 text-xs text-gray-500 mt-5">
@@ -610,7 +636,6 @@ const CheckOut = () => {
               </button>
             </div>
 
-            {/* Footer */}
             <p className="mt-6 text-center text-xs text-gray-600">
               Secure shopping experience with ShopORA.
             </p>
