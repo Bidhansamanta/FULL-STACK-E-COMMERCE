@@ -40,7 +40,6 @@ const productSchema = new Schema(
 
     sku: {
       type: String,
-      unique: true,
       trim: true,
       uppercase: true,
     },

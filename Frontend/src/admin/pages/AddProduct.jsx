@@ -40,13 +40,11 @@ const AddProduct = () => {
       formData.append("stock", productInfo.stock);
       formData.append("image", productInfo.image);
 
-      console.log("Submit product", productInfo);
 
       const res = await axios.post(API_URL, formData, {
         withCredentials: true,
       });
 
-      console.log("Api Response", res.data);
 
       setProductInfo({
         title: "",
