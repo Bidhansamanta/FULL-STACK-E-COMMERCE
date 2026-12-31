@@ -21,7 +21,7 @@ const userRegistrationValidator = () => {
       .trim()
       .notEmpty()
       .withMessage("Password Field can not be empty")
-      .isLength({ min: 8, max: 15 })
+      .isLength({ min: 5, max: 15 })
       .withMessage(
         "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
@@ -42,7 +42,7 @@ const loginUserValidator = () => {
       .trim()
       .notEmpty()
       .withMessage("Password Field can not be empty")
-      .isLength({ min: 8, max: 15 })
+      .isLength({ min: 5, max: 15 })
       .withMessage(
         "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
@@ -57,7 +57,7 @@ const updatePasswordValidator = () => {
       .trim()
       .notEmpty()
       .withMessage("Password Field can not be empty")
-      .isLength({ min: 8, max: 15 })
+      .isLength({ min: 5, max: 15 })
       .withMessage(
         "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
@@ -65,7 +65,7 @@ const updatePasswordValidator = () => {
       .trim()
       .notEmpty()
       .withMessage("Password Field can not be empty")
-      .isLength({ min: 8, max: 15 })
+      .isLength({ min: 5, max: 15 })
       .withMessage(
         "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
@@ -73,7 +73,7 @@ const updatePasswordValidator = () => {
       .trim()
       .notEmpty()
       .withMessage("Password Field can not be empty")
-      .isLength({ min: 8, max: 15 })
+      .isLength({ min:58, max: 15 })
       .withMessage(
         "Password should be at least of 8 Chars and should not exceed 15 chars",
       ),
